@@ -1,6 +1,6 @@
 # AF revenue report
 
-generated 2026-11-28T15:26:57.270077+00:00
+generated 2026-11-28T23:38:24.643638+00:00
 
 | number | value |
 |---|---|
@@ -13,7 +13,7 @@ generated 2026-11-28T15:26:57.270077+00:00
 
 ## Found
 
-201 listings, checked 2026-11-28T15:26:57.223383+00:00 — ignore: 200, needs_owner: 1
+1 listings, checked 2026-11-28T23:38:24.598914+00:00 — needs_owner: 1
 
 - nothing payable today
 
@@ -27,9 +27,9 @@ generated 2026-11-28T15:26:57.270077+00:00
 
 ## Monitor
 
-- paid host manifest: 31.87h old — **STALE** (https://work-1-eoyufwqtixdosxga.prod-runtime.all-hands.dev)
+- paid host manifest: 40.06h old — **STALE** (https://work-1-eoyufwqtixdosxga.prod-runtime.all-hands.dev)
 - public watch healthy: True (fail 0, warn 2)
-- workflow runs seen: 17, failed: 0
+- workflow runs seen: 19, failed: 0
 
 ## Chain audit (wider than the ledger)
 
