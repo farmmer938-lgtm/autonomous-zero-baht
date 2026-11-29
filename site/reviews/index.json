@@ -4,135 +4,136 @@
  "reviews": [
   {
    "chain": "base",
-   "address": "0x86921e5461ee778d648a22fbd9bb7d66eb43d1c6",
-   "symbol": "CHUBBY",
+   "address": "0x03464f2e873c57c6cf4cf64881591fc8da0bad37",
+   "symbol": "MEOW",
    "verdict": "no owner() surface found",
    "flags": [
     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x86921e54\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x03464f2e\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x86921e5461ee778d648a22fbd9bb7d66eb43d1c6.json"
+   "path": "reviews/base-0x03464f2e873c57c6cf4cf64881591fc8da0bad37.json"
   },
   {
    "chain": "base",
-   "address": "0xbabf4698f8d0625f4eda5e14d5e813c2aefeee5a",
-   "symbol": "LAPTOP",
-   "verdict": "no owner() surface found",
+   "address": "0x75ffecf1bd249e103b4912d5e492f6610e754ba2",
+   "symbol": "HLB1",
+   "verdict": "upgradeable AND controlled by one key \u2014 highest control risk",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0xbabf4698\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a single EOA \u2014 one key controls this token",
+    "UPGRADEABLE PROXY \u2014 the implementation can be replaced by whoever controls the admin",
+    "no mint(address,uint256) selector in the bytecode of 0x489a6152\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0xbabf4698f8d0625f4eda5e14d5e813c2aefeee5a.json"
+   "path": "reviews/base-0x75ffecf1bd249e103b4912d5e492f6610e754ba2.json"
   },
   {
    "chain": "base",
-   "address": "0x585cf50334118a9cf54ed9ae2ff68ea2a7392a0e",
-   "symbol": "AOFA",
+   "address": "0xe6eb01207523f1105083211f8c7bbe41cf3086b6",
+   "symbol": "USOILF",
    "verdict": "no owner() surface found",
    "flags": [
     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x585cf503\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0xe6eb0120\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x585cf50334118a9cf54ed9ae2ff68ea2a7392a0e.json"
+   "path": "reviews/base-0xe6eb01207523f1105083211f8c7bbe41cf3086b6.json"
   },
   {
    "chain": "base",
-   "address": "0x10a98a9f7c855d492904be6f751f9c7d4c1596b8",
-   "symbol": "USEO",
-   "verdict": "no owner() surface found",
+   "address": "0x32b5edda4de77dd6636ef82fe3eb06ccd8725ba3",
+   "symbol": "DELUT",
+   "verdict": "owner is a contract (multisig/governance)",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x10a98a9f\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x32b5edda\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x10a98a9f7c855d492904be6f751f9c7d4c1596b8.json"
+   "path": "reviews/base-0x32b5edda4de77dd6636ef82fe3eb06ccd8725ba3.json"
   },
   {
    "chain": "base",
-   "address": "0xd9dea35e08fc9fe479fdd3a50168aa0317d2bc9d",
-   "symbol": "USPR",
+   "address": "0xd0f0a78ebda6fb13ac8237df6fe1950b487239cb",
+   "symbol": "1KTO100M",
    "verdict": "no owner() surface found",
    "flags": [
     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0xd9dea35e\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0xd0f0a78e\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0xd9dea35e08fc9fe479fdd3a50168aa0317d2bc9d.json"
+   "path": "reviews/base-0xd0f0a78ebda6fb13ac8237df6fe1950b487239cb.json"
   },
   {
    "chain": "base",
-   "address": "0x2faf38463059a100dfdb6405bffdca61d40a4091",
-   "symbol": "USOIL",
-   "verdict": "no owner() surface found",
+   "address": "0x11aa30579b693d3ee31520b830b2afeb1860b094",
+   "symbol": "United States Oil Fund",
+   "verdict": "owner is a contract (multisig/governance)",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x2faf3846\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x11aa3057\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x2faf38463059a100dfdb6405bffdca61d40a4091.json"
+   "path": "reviews/base-0x11aa30579b693d3ee31520b830b2afeb1860b094.json"
   },
   {
    "chain": "base",
-   "address": "0xbc77ef17a9d18f8d3bd7f7b4f1ced7dd0e721f84",
-   "symbol": "REBOOT",
+   "address": "0x9566386b50820418dc91d8f53a69d59b3d8ec483",
+   "symbol": "Basecat",
    "verdict": "no owner() surface found",
    "flags": [
     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0xbc77ef17\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x9566386b\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0xbc77ef17a9d18f8d3bd7f7b4f1ced7dd0e721f84.json"
+   "path": "reviews/base-0x9566386b50820418dc91d8f53a69d59b3d8ec483.json"
   },
   {
    "chain": "base",
-   "address": "0x3e9740ea97c60c0d2c1a5b9938808a5477bfe5e5",
-   "symbol": "ROSE",
-   "verdict": "no owner() surface found",
+   "address": "0x01860f38f4e9345a12c4f82aa29c8d2900399e21",
+   "symbol": "American Bitcoin Reserve",
+   "verdict": "owner is a contract (multisig/governance)",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x3e9740ea\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x01860f38\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x3e9740ea97c60c0d2c1a5b9938808a5477bfe5e5.json"
+   "path": "reviews/base-0x01860f38f4e9345a12c4f82aa29c8d2900399e21.json"
   },
   {
    "chain": "base",
-   "address": "0x2f1468f6493254f4359f8a89bf62e96da0d79612",
-   "symbol": "TOR",
-   "verdict": "no owner() surface found",
+   "address": "0x2c812b7d341db502dc6dd3164ec41c10987a2212",
+   "symbol": "United States Oil Dividend",
+   "verdict": "owner is a contract (multisig/governance)",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x2f1468f6\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x2c812b7d\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x2f1468f6493254f4359f8a89bf62e96da0d79612.json"
+   "path": "reviews/base-0x2c812b7d341db502dc6dd3164ec41c10987a2212.json"
   },
   {
    "chain": "base",
-   "address": "0x8df8abe80b739c995edb912458d8616e7b27f00c",
-   "symbol": "WFOT",
-   "verdict": "no owner() surface found",
+   "address": "0x2d822a43d0edcc864b4f55b1eac62bae3bb4112b",
+   "symbol": "ABR",
+   "verdict": "owner is a contract (multisig/governance)",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x8df8abe8\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x2d822a43\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x8df8abe80b739c995edb912458d8616e7b27f00c.json"
+   "path": "reviews/base-0x2d822a43d0edcc864b4f55b1eac62bae3bb4112b.json"
   },
   {
    "chain": "base",
-   "address": "0x3fa04e7b8c2fb38c1f87f8b9c4ae30200b90fafc",
-   "symbol": "PRWN",
-   "verdict": "no owner() surface found",
+   "address": "0x1c67c0ce79f510c4d12671561d85763aa1b0894c",
+   "symbol": "United Oil Dividend Fund",
+   "verdict": "owner is a contract (multisig/governance)",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x3fa04e7b\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x1c67c0ce\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x3fa04e7b8c2fb38c1f87f8b9c4ae30200b90fafc.json"
+   "path": "reviews/base-0x1c67c0ce79f510c4d12671561d85763aa1b0894c.json"
   },
   {
    "chain": "base",
-   "address": "0x4c1a80355cf60b9ac1ef486d78d4fc62a9f6c5e0",
-   "symbol": "SULLY",
-   "verdict": "no owner() surface found",
+   "address": "0x2bffe8c467306dcb404acef6528c34ef5536eeba",
+   "symbol": "Global Oil Trust Fund",
+   "verdict": "owner is a contract (multisig/governance)",
    "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x4c1a8035\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x2bffe8c4\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
-   "path": "reviews/base-0x4c1a80355cf60b9ac1ef486d78d4fc62a9f6c5e0.json"
+   "path": "reviews/base-0x2bffe8c467306dcb404acef6528c34ef5536eeba.json"
   }
  ]
 }

@@ -1,0 +1,43 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x75ffecf1bd249e103b4912d5e492f6610e754ba2",
+ "generatedAt": "2026-11-29T20:30:41.425548+00:00",
+ "reads": {
+  "name": "HLB1",
+  "symbol": "HLB1",
+  "decimals": 18,
+  "totalSupply": 1000000000000000000000000,
+  "totalSupplyTokens": 1000000.0,
+  "owner": "0x66205868e85b86fcd22a508496bd52d86c26b4e0",
+  "proxyImplementation": "0x489a615291349d7e67ae473a0504475f790303c3",
+  "bytecodeScannedAddress": "0x489a615291349d7e67ae473a0504475f790303c3",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "UPGRADEABLE PROXY \u2014 the implementation can be replaced by whoever controls the admin",
+  "no mint(address,uint256) selector in the bytecode of 0x489a6152\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+ ],
+ "errors": [],
+ "blockNumber": 63969329,
+ "verdict": "upgradeable AND controlled by one key \u2014 highest control risk",
+ "liquidityUsd": 2520011.7609,
+ "poolCreatedAt": "2026-11-29T20:27:34Z",
+ "poolName": "HLB1 / USDC 1%",
+ "outreach": {
+  "symbol": "HLB1",
+  "name": "HLB1",
+  "priceUsd": "2.49",
+  "fdv": 2490187,
+  "liquidityUsd": 2490187.11,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0xfafbae6df25e070a0ac455d92a37ffcf38f03505e96e01c3b2f98707173f1ac8",
+  "pairUrl": "https://dexscreener.com/base/0xfafbae6df25e070a0ac455d92a37ffcf38f03505e96e01c3b2f98707173f1ac8"
+ }
+}
