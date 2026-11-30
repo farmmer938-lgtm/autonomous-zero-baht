@@ -63,9 +63,9 @@
       <span class="sub">Data tools an agent can buy with USDC over x402 — no API key, no signup.</span>
     </h1>
     <p class="lede">
-      A live catalogue of paid endpoints (19 right now). A caller sends a normal HTTP request, gets
-      <code>402 Payment Required</code> with the price, pays <b>$0.05</b> in USDC, and gets the
-      answer. Settlement is on Base, and the facilitator pays the gas, so the buyer needs only USDC.
+      A live catalogue of paid endpoints (<span id="catCount">a dozen</span> right now). A caller
+      sends a normal HTTP request, gets <code>402 Payment Required</code> with the price, pays from
+      <b>$0.02</b> in USDC, and gets the answer. Settlement is on Base, and the facilitator pays the gas, so the buyer needs only USDC.
     </p>
     <div class="cta">
       <a class="btn primary" href="#try">Try the logic (free)</a>
@@ -359,6 +359,8 @@ fetch('data/live_endpoint.json',{cache:'no-store'}).then(r=>r.json()).then(async
   const fresh=!isNaN(t) && (Date.now()-t)/60000 <= LIVE_FRESH_MIN;
   const hero=document.getElementById('catalogHero');
   if(c&&c.price_usd_by_tool&&fresh){
+    const cnt=document.getElementById('catCount');
+    if(cnt) cnt.textContent=String(Object.keys(c.price_usd_by_tool).length);
     tb.innerHTML='';
     Object.keys(c.price_usd_by_tool).forEach(k=>{
       const tr=document.createElement('tr');
