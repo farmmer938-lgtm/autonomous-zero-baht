@@ -19,7 +19,7 @@ STATE = Path(__file__).resolve().parent.parent / "site" / "data" / "wake.json"
 TOKEN = os.environ.get("AF_DISPATCH_TOKEN", "")
 REPO = "farmmer938-lgtm/AX_MASTER_BRAIN"
 WORKFLOW = "trade-watch.yml"
-INTERVAL_MIN = 40
+INTERVAL_MIN = 45
 
 
 def main() -> int:

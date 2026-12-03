@@ -59,7 +59,15 @@ def main() -> int:
             prev = json.loads(OUT.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             prev = None
-    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now = datetime.now(timezone.utc)
+    at = now.isoformat(timespec="seconds")
+    if prev and prev.get("at"):
+        try:
+            if (now - datetime.fromisoformat(prev["at"])).total_seconds() < 600:
+                print(f"tick {at}: nothing to persist yet (last written {prev['at']})")
+                return 0
+        except ValueError:
+            pass
     doc = {"at": at, "wallet": WALLET, "chain": "base", "rpc_ok": False}
     try:
         wei = int(rpc("eth_getBalance", [WALLET, "latest"])["result"], 16)
