@@ -33,6 +33,7 @@ jobs:
       - name: Dead-man switch — alarm when the brain is silent
         env:
           AF_NTFY_TOPIC: ${{ vars.AF_NTFY_TOPIC }}
+          AF_DISPATCH_TOKEN: ${{ secrets.AF_DISPATCH_TOKEN }}
         run: python3 tools/af_brain_watch.py
       - name: Wake the brain if it has slept too long
         env:

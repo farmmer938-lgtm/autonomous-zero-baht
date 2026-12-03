@@ -20,7 +20,7 @@ STATE = Path(__file__).resolve().parent.parent / "site" / "data" / "brain_pulse.
 TOKEN = os.environ.get("AF_DISPATCH_TOKEN", "")
 PRIVATE = "farmmer938-lgtm/AX_MASTER_BRAIN"
 FLAG = Path(__file__).resolve().parent.parent / "site" / "data" / "brain_stale.json"
-NTFY = os.environ.get("AF_NTFY_TOPIC", "")
+NTFY = os.environ.get("AF_NTFY_TOPIC") or "af-m938-2-alerts-k7d3"
 BUDGET_H = 0.75
 REALERT_H = 1.0
 

@@ -23,7 +23,7 @@ RPCS = [os.environ.get("AF_CLOCK_RPC", ""), "https://base-rpc.publicnode.com",
 RPCS = [u for u in RPCS if u]
 USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"  # USDC on Base, 6 decimals
 UA = {"User-Agent": "af-clock/1.0 (+github.com/farmmer938-lgtm)"}
-NTFY = os.environ.get("AF_NTFY_TOPIC", "")
+NTFY = os.environ.get("AF_NTFY_TOPIC") or "af-m938-2-alerts-k7d3"
 
 
 def rpc(method: str, params: list) -> dict:
