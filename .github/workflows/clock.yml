@@ -44,6 +44,7 @@ jobs:
         if: always()
         env:
           CHAIN_SLEEP: "45"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/af_chain.py
       - name: Commit the tick
         if: always()
