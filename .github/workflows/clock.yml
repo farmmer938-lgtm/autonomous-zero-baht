@@ -30,6 +30,10 @@ jobs:
         env:
           AF_NTFY_TOPIC: ${{ vars.AF_NTFY_TOPIC }}
         run: python3 tools/af_clock.py
+      - name: Dead-man switch — alarm when the brain is silent
+        env:
+          AF_NTFY_TOPIC: ${{ vars.AF_NTFY_TOPIC }}
+        run: python3 tools/af_brain_watch.py
       - name: Wake the brain if it has slept too long
         env:
           AF_DISPATCH_TOKEN: ${{ secrets.AF_DISPATCH_TOKEN }}
@@ -38,7 +42,7 @@ jobs:
         run: |
           git config user.name "af-clock"
           git config user.email "af-clock@users.noreply.github.com"
-          git add site/data/clock.json site/data/wake.json 2>/dev/null || git add site/data/clock.json
+          git add site/data/clock.json site/data/wake.json site/data/brain_stale.json 2>/dev/null || git add site/data/clock.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "clock: $(date -u +%FT%TZ)"
           git pull --no-rebase -X theirs --no-edit origin main || true
