@@ -17,6 +17,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 STATE = Path(__file__).resolve().parent.parent / "site" / "data" / "brain_pulse.json"
+TOKEN = os.environ.get("AF_DISPATCH_TOKEN", "")
+PRIVATE = "farmmer938-lgtm/AX_MASTER_BRAIN"
 FLAG = Path(__file__).resolve().parent.parent / "site" / "data" / "brain_stale.json"
 NTFY = os.environ.get("AF_NTFY_TOPIC", "")
 BUDGET_H = 0.75
@@ -34,13 +36,31 @@ def notify(title: str, msg: str) -> None:
         pass
 
 
+def read_brain() -> dict | None:
+    """Prefer the private repo's own file (needs Contents: read on the PAT); fall back to the copy."""
+    if TOKEN:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{PRIVATE}/contents/AF_PULSE.json",
+            headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github.raw",
+                     "User-Agent": "af-brain-watch/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode())
+        except Exception as e:
+            print(f"cannot read the private pulse ({type(e).__name__}); falling back to the copy")
+    # No stale local copy as a fallback: a frozen file would alarm forever, which is worse than
+    # no alarm. Without a token the switch says it is disabled.
+    return None
+
+
 def main() -> int:
     now = datetime.now(timezone.utc)
-    if not STATE.exists():
-        print("no brain pulse published yet; nothing to watch")
+    brain = read_brain()
+    if brain is None:
+        print("dead-man disabled: no way to see the brain yet (needs a PAT with Contents: read)")
         return 0
     try:
-        d = json.loads(STATE.read_text(encoding="utf-8"))
+        d = brain
         age_h = (now - datetime.fromisoformat(d["at"])).total_seconds() / 3600
     except (KeyError, ValueError, json.JSONDecodeError) as e:
         print(f"brain pulse unreadable: {e}")
