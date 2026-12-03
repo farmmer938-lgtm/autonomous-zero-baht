@@ -1,6 +1,6 @@
 # AF revenue report
 
-generated 2026-12-02T02:12:37.580359+00:00
+generated 2026-12-03T07:06:00.728462+00:00
 
 | number | value |
 |---|---|
@@ -9,11 +9,11 @@ generated 2026-12-02T02:12:37.580359+00:00
 | service costs | 0 USD |
 | net | 0 USDC |
 | opportunities AF can take today | **0** |
-| claims waiting on the owner | 1 |
+| claims waiting on the owner | 0 |
 
 ## Found
 
-201 listings, checked 2026-12-02T02:12:37.524283+00:00 — ignore: 200, needs_owner: 1
+200 listings, checked 2026-12-03T07:06:00.686882+00:00 — ignore: 200
 
 - nothing payable today
 
@@ -23,11 +23,11 @@ generated 2026-12-02T02:12:37.580359+00:00
 
 ## Needs you
 
-- frantic:147: Dogfood a Chrome extension.
+- nothing
 
 ## Monitor
 
-- paid host manifest: 32.48h old — **STALE** (https://work-1-iwscgqyhjljztsco.prod-runtime.all-hands.dev)
+- paid host manifest: 61.37h old — **STALE** (https://work-1-iwscgqyhjljztsco.prod-runtime.all-hands.dev)
 - public watch healthy: True (fail 0, warn 2)
 - workflow runs seen: 20, failed: 0
 
