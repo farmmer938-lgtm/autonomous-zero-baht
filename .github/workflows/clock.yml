@@ -1,0 +1,41 @@
+name: AF Clock (5 min)
+
+# The private brain's 30-minute cron produced 3.0 runs/day over 366 hours (median gap 8.1h, worst
+# 21.7h) because GitHub schedules are best-effort. This repository is public, so its Actions
+# minutes are unlimited: it can afford a 5-minute clock. No secrets — the wallet is public on-chain.
+# The private brain's eval fails when this file is stale, so sleep becomes a number, not an opinion.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: af-clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tick
+        env:
+          AF_NTFY_TOPIC: ${{ vars.AF_NTFY_TOPIC }}
+        run: python3 tools/af_clock.py
+      - name: Commit the tick
+        run: |
+          git config user.name "af-clock"
+          git config user.email "af-clock@users.noreply.github.com"
+          git add site/data/clock.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "clock: $(date -u +%FT%TZ)"
+          git pull --no-rebase -X theirs --no-edit origin main || true
+          git push origin HEAD:main
