@@ -43,7 +43,7 @@ jobs:
       - name: Chain the next tick (a job creates its successor)
         if: always()
         env:
-          CHAIN_SLEEP: "45"
+          CHAIN_SLEEP: "270"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/af_chain.py
       - name: Commit the tick
