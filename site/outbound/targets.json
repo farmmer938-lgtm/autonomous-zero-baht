@@ -1,244 +1,24 @@
 {
  "schema": "af.outbound.scan.v1",
- "generatedAt": "2026-12-05T07:42:46.814833+00:00",
+ "generatedAt": "2026-12-05T20:28:28.175853+00:00",
  "network": "base",
  "windowHours": 24,
  "liquidityFloorUsd": 10000,
- "poolsScanned": 140,
+ "poolsScanned": 100,
  "targets": [
   {
    "chain": "base",
    "chainId": 8453,
-   "address": "0x915b49d55d508371933b97e5cee98b93d0552777",
-   "generatedAt": "2026-12-05T07:43:33.484466+00:00",
+   "address": "0x02977af30da58a3ff72d1f4e728c399262d91ba3",
+   "generatedAt": "2026-12-05T20:29:00.815848+00:00",
    "reads": {
-    "name": "D33P",
-    "symbol": "D33P",
+    "name": "John Wayne Forest",
+    "symbol": "WAYNEFOREST",
     "decimals": 18,
-    "totalSupply": 1000000000000000000000000000,
-    "totalSupplyTokens": 1000000000.0,
-    "owner": null,
-    "bytecodeScannedAddress": "0x915b49d55d508371933b97e5cee98b93d0552777",
-    "notChecked": [
-     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
-     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
-    ]
-   },
-   "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x915b49d5\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-   ],
-   "errors": [],
-   "blockNumber": 66331190,
-   "verdict": "no owner() surface found",
-   "liquidityUsd": 19572.6114,
-   "poolCreatedAt": "2026-12-05T07:37:39Z",
-   "poolName": "D33P / ETH 0.5%",
-   "outreach": {
-    "symbol": "D33P",
-    "name": "D33P",
-    "priceUsd": "0.00001878",
-    "fdv": 17276,
-    "liquidityUsd": 19733.72,
-    "socials": [],
-    "websites": [],
-    "dexId": "uniswap",
-    "pairAddress": "0x313ea02a641638a4f6c47c30eb59747eac3ba98b7f1ab6154ecac9e0f3fb67ee",
-    "pairUrl": "https://dexscreener.com/base/0x313ea02a641638a4f6c47c30eb59747eac3ba98b7f1ab6154ecac9e0f3fb67ee"
-   },
-   "reportPath": "reviews/base-0x915b49d55d508371933b97e5cee98b93d0552777.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x915b49d55d508371933b97e5cee98b93d0552777.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read D33P (0x915b49d55d508371933b97e5cee98b93d0552777) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0x915b49d5\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
-  },
-  {
-   "chain": "base",
-   "chainId": 8453,
-   "address": "0x79a5403b4c4a2277bd7687eb317cced333713162",
-   "generatedAt": "2026-12-05T07:43:35.812762+00:00",
-   "reads": {
-    "name": "BriefSLUG",
-    "symbol": "SLG",
-    "decimals": 18,
-    "totalSupply": 10000000000000000000000000,
-    "totalSupplyTokens": 10000000.0,
-    "owner": null,
-    "bytecodeScannedAddress": "0x79a5403b4c4a2277bd7687eb317cced333713162",
-    "notChecked": [
-     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
-     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
-    ]
-   },
-   "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x79a5403b\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-   ],
-   "errors": [],
-   "blockNumber": 66331201,
-   "verdict": "no owner() surface found",
-   "liquidityUsd": 11293.4748,
-   "poolCreatedAt": "2026-12-05T07:33:29Z",
-   "poolName": "SLG / ETH 0.3%",
-   "outreach": {
-    "symbol": "SLG",
-    "name": "BriefSLUG",
-    "priceUsd": "0.0005668",
-    "fdv": 5669,
-    "liquidityUsd": 11337.12,
-    "socials": [],
-    "websites": [],
-    "dexId": "uniswap",
-    "pairAddress": "0x4b52c4ff57d30349a7ac9e0df14a8d0d635fbc0cb844b6cfa9d261b27fe8df42",
-    "pairUrl": "https://dexscreener.com/base/0x4b52c4ff57d30349a7ac9e0df14a8d0d635fbc0cb844b6cfa9d261b27fe8df42"
-   },
-   "reportPath": "reviews/base-0x79a5403b4c4a2277bd7687eb317cced333713162.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x79a5403b4c4a2277bd7687eb317cced333713162.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read SLG (0x79a5403b4c4a2277bd7687eb317cced333713162) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0x79a5403b\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
-  },
-  {
-   "chain": "base",
-   "chainId": 8453,
-   "address": "0x676788e093f8dd16a9e2fae928d1c74441593f4d",
-   "generatedAt": "2026-12-05T07:43:38.127391+00:00",
-   "reads": {
-    "name": "There Is Still Hope",
-    "symbol": "HOPE",
-    "decimals": 18,
-    "totalSupply": 1000000000000000000000000000,
-    "totalSupplyTokens": 1000000000.0,
-    "owner": null,
-    "bytecodeScannedAddress": "0x676788e093f8dd16a9e2fae928d1c74441593f4d",
-    "notChecked": [
-     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
-     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
-    ]
-   },
-   "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0x676788e0\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-   ],
-   "errors": [],
-   "blockNumber": 66331213,
-   "verdict": "no owner() surface found",
-   "liquidityUsd": 24373.0231,
-   "poolCreatedAt": "2026-12-05T07:24:32Z",
-   "poolName": "HOPE / ETH",
-   "outreach": {
-    "symbol": "HOPE",
-    "name": "There Is Still Hope",
-    "priceUsd": "0.0001013",
-    "fdv": 101396,
-    "liquidityUsd": 22523.92,
-    "socials": [],
-    "websites": [],
-    "dexId": "uniswap",
-    "pairAddress": "0x9b27b8bab0d8bc05433329649ab3d96d554d6b3e7d286cfd13aa6f358a0ea0ca",
-    "pairUrl": "https://dexscreener.com/base/0x9b27b8bab0d8bc05433329649ab3d96d554d6b3e7d286cfd13aa6f358a0ea0ca"
-   },
-   "reportPath": "reviews/base-0x676788e093f8dd16a9e2fae928d1c74441593f4d.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x676788e093f8dd16a9e2fae928d1c74441593f4d.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read HOPE (0x676788e093f8dd16a9e2fae928d1c74441593f4d) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0x676788e0\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
-  },
-  {
-   "chain": "base",
-   "chainId": 8453,
-   "address": "0xd03349a687874d901e692516ee12a8a2eb7041cb",
-   "generatedAt": "2026-12-05T07:43:40.540724+00:00",
-   "reads": {
-    "name": "There is still hope",
-    "symbol": "HOPE",
-    "decimals": 18,
-    "totalSupply": 4800000000000000000000000000,
-    "totalSupplyTokens": 4800000000.0,
-    "owner": null,
-    "bytecodeScannedAddress": "0xd03349a687874d901e692516ee12a8a2eb7041cb",
-    "notChecked": [
-     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
-     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
-    ]
-   },
-   "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0xd03349a6\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-   ],
-   "errors": [],
-   "blockNumber": 66331225,
-   "verdict": "no owner() surface found",
-   "liquidityUsd": 46257.3183,
-   "poolCreatedAt": "2026-12-05T07:24:28Z",
-   "poolName": "HOPE / WETH",
-   "outreach": {
-    "symbol": "HOPE",
-    "name": "There is still hope",
-    "priceUsd": "0.000005353",
-    "fdv": 25699,
-    "liquidityUsd": 46599.09,
-    "socials": [],
-    "websites": [],
-    "dexId": "uniswap",
-    "pairAddress": "0x60D8e56D5CA2BF1f3324C18075d043822781b597",
-    "pairUrl": "https://dexscreener.com/base/0x60d8e56d5ca2bf1f3324c18075d043822781b597"
-   },
-   "reportPath": "reviews/base-0xd03349a687874d901e692516ee12a8a2eb7041cb.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xd03349a687874d901e692516ee12a8a2eb7041cb.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read HOPE (0xd03349a687874d901e692516ee12a8a2eb7041cb) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0xd03349a6\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
-  },
-  {
-   "chain": "base",
-   "chainId": 8453,
-   "address": "0xb2000000000000000000005be3d26b11370c3900",
-   "generatedAt": "2026-12-05T07:43:42.873229+00:00",
-   "reads": {
-    "name": "There Is Still Hope",
-    "symbol": "HOPE",
-    "decimals": 18,
-    "totalSupply": 1000000000000000000000000000,
-    "totalSupplyTokens": 1000000000.0,
-    "owner": null,
-    "bytecodeScannedAddress": "0xb2000000000000000000005be3d26b11370c3900",
-    "notChecked": [
-     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
-     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
-    ]
-   },
-   "flags": [
-    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-    "no mint(address,uint256) selector in the bytecode of 0xb2000000\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-   ],
-   "errors": [],
-   "blockNumber": 66331236,
-   "verdict": "no owner() surface found",
-   "liquidityUsd": 48094.8849,
-   "poolCreatedAt": "2026-12-05T07:10:43Z",
-   "poolName": "HOPE / ETH 0.01%",
-   "outreach": {
-    "symbol": "HOPE",
-    "name": "There Is Still Hope",
-    "priceUsd": "0.0001270",
-    "fdv": 127065,
-    "liquidityUsd": 52837.63,
-    "socials": [],
-    "websites": [],
-    "dexId": "uniswap",
-    "pairAddress": "0xa5c83cdd5a4f1ecb776b5d94a93a84cf3d0e58dab455e0898b47d9d3cdba81c9",
-    "pairUrl": "https://dexscreener.com/base/0xa5c83cdd5a4f1ecb776b5d94a93a84cf3d0e58dab455e0898b47d9d3cdba81c9"
-   },
-   "reportPath": "reviews/base-0xb2000000000000000000005be3d26b11370c3900.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xb2000000000000000000005be3d26b11370c3900.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read HOPE (0xb2000000000000000000005be3d26b11370c3900) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0xb2000000\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
-  },
-  {
-   "chain": "base",
-   "chainId": 8453,
-   "address": "0xb660397102aede076539dd3c7910c0613b9fdfa3",
-   "generatedAt": "2026-12-05T07:43:45.210850+00:00",
-   "reads": {
-    "name": "NOF",
-    "symbol": "NATIONAL OIL FUND",
-    "decimals": 18,
-    "totalSupply": 10000000000000000000000000000,
-    "totalSupplyTokens": 10000000000.0,
+    "totalSupply": 100000000000000000000000000000,
+    "totalSupplyTokens": 100000000000.0,
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "bytecodeScannedAddress": "0xb660397102aede076539dd3c7910c0613b9fdfa3",
+    "bytecodeScannedAddress": "0x02977af30da58a3ff72d1f4e728c399262d91ba3",
     "notChecked": [
      "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
      "liquidity lock: needs the LP token holder list, which this reader does not fetch"
@@ -246,79 +26,211 @@
    },
    "flags": [
     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-    "no mint(address,uint256) selector in the bytecode of 0xb6603971\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x02977af3\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
    "errors": [],
-   "blockNumber": 66331248,
+   "blockNumber": 66560826,
    "verdict": "owner is a contract (multisig/governance)",
-   "liquidityUsd": 6805684.4644,
-   "poolCreatedAt": "2026-12-05T07:00:53Z",
-   "poolName": "NATIONAL OIL FUND / WETH",
+   "liquidityUsd": 10046.0316549795,
+   "poolCreatedAt": "2026-12-05T20:26:56Z",
+   "poolName": "WAYNEFOREST / WETH",
    "outreach": {
-    "symbol": "NATIONAL OIL FUND",
-    "name": "NOF",
-    "priceUsd": "0.004016",
-    "fdv": 40166918,
-    "liquidityUsd": 6762616.09,
+    "symbol": "WAYNEFOREST",
+    "name": "John Wayne Forest",
+    "priceUsd": "0.0000001005",
+    "fdv": 10053,
+    "liquidityUsd": null,
     "socials": [],
     "websites": [],
     "dexId": "uniswap",
-    "pairAddress": "0xe4443a07971acb7e43181ac92234021b7053716acfa87c4281ac0ebd6d6510fc",
-    "pairUrl": "https://dexscreener.com/base/0xe4443a07971acb7e43181ac92234021b7053716acfa87c4281ac0ebd6d6510fc"
+    "pairAddress": "0xfe47c2e8ff1600b08108bd68c3a3212c83901568cbfc0d784d7d8b4196af6848",
+    "pairUrl": "https://dexscreener.com/base/0xfe47c2e8ff1600b08108bd68c3a3212c83901568cbfc0d784d7d8b4196af6848"
    },
-   "reportPath": "reviews/base-0xb660397102aede076539dd3c7910c0613b9fdfa3.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xb660397102aede076539dd3c7910c0613b9fdfa3.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read NATIONAL OIL FUND (0xb660397102aede076539dd3c7910c0613b9fdfa3) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0xb6603971\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+   "reportPath": "reviews/base-0x02977af30da58a3ff72d1f4e728c399262d91ba3.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x02977af30da58a3ff72d1f4e728c399262d91ba3.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read WAYNEFOREST (0x02977af30da58a3ff72d1f4e728c399262d91ba3) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x02977af3\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
   },
   {
    "chain": "base",
    "chainId": 8453,
-   "address": "0x1260b0baa8b11163c233f92eff2ac984d0af8f0d",
-   "generatedAt": "2026-12-05T07:43:47.587571+00:00",
+   "address": "0x414e3f6fd427a4a972f6ccf4bb4e7d0b4f407777",
+   "generatedAt": "2026-12-05T20:29:04.434309+00:00",
    "reads": {
-    "name": "Quantum Resistant Ledger",
+    "name": "Dogshit Internet Coin",
+    "symbol": "DIC",
+    "decimals": 18,
+    "totalSupply": 1000000000000000000000000000,
+    "totalSupplyTokens": 1000000000.0,
+    "owner": null,
+    "bytecodeScannedAddress": "0x414e3f6fd427a4a972f6ccf4bb4e7d0b4f407777",
+    "notChecked": [
+     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+    ]
+   },
+   "flags": [
+    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+    "no mint(address,uint256) selector in the bytecode of 0x414e3f6f\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+   ],
+   "errors": [],
+   "blockNumber": 66560844,
+   "verdict": "no owner() surface found",
+   "liquidityUsd": 19169.3363,
+   "poolCreatedAt": "2026-12-05T20:17:45Z",
+   "poolName": "DIC / ETH 0.5%",
+   "outreach": {
+    "symbol": "DIC",
+    "name": "Dogshit Internet Coin",
+    "priceUsd": "0.00001979",
+    "fdv": 18202,
+    "liquidityUsd": 19587.2,
+    "socials": [],
+    "websites": [],
+    "dexId": "uniswap",
+    "pairAddress": "0x23c2705a3195725effbb705ab75e015fc573659a8099bf22bc659f0ceaace682",
+    "pairUrl": "https://dexscreener.com/base/0x23c2705a3195725effbb705ab75e015fc573659a8099bf22bc659f0ceaace682"
+   },
+   "reportPath": "reviews/base-0x414e3f6fd427a4a972f6ccf4bb4e7d0b4f407777.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x414e3f6fd427a4a972f6ccf4bb4e7d0b4f407777.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read DIC (0x414e3f6fd427a4a972f6ccf4bb4e7d0b4f407777) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0x414e3f6f\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+  },
+  {
+   "chain": "base",
+   "chainId": 8453,
+   "address": "0x0d57fcb1da240828c986b938af3ace61ec43c777",
+   "generatedAt": "2026-12-05T20:29:08.013220+00:00",
+   "reads": {
+    "name": "Realcoin",
+    "symbol": "Realcoin",
+    "decimals": 18,
+    "totalSupply": 1000000000000000000000000000,
+    "totalSupplyTokens": 1000000000.0,
+    "owner": null,
+    "bytecodeScannedAddress": "0x0d57fcb1da240828c986b938af3ace61ec43c777",
+    "notChecked": [
+     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+    ]
+   },
+   "flags": [
+    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+    "no mint(address,uint256) selector in the bytecode of 0x0d57fcb1\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+   ],
+   "errors": [],
+   "blockNumber": 66560862,
+   "verdict": "no owner() surface found",
+   "liquidityUsd": 13821.7924,
+   "poolCreatedAt": "2026-12-05T20:15:42Z",
+   "poolName": "Realcoin / ETH 0.5%",
+   "outreach": {
+    "symbol": "Realcoin",
+    "name": "Realcoin",
+    "priceUsd": "0.000009271",
+    "fdv": 8527,
+    "liquidityUsd": 13384.21,
+    "socials": [],
+    "websites": [],
+    "dexId": "uniswap",
+    "pairAddress": "0x0b37ca39c2eb3738c3baaa8b020c950582d4fe8ffe4422d1d24d60e5734bc084",
+    "pairUrl": "https://dexscreener.com/base/0x0b37ca39c2eb3738c3baaa8b020c950582d4fe8ffe4422d1d24d60e5734bc084"
+   },
+   "reportPath": "reviews/base-0x0d57fcb1da240828c986b938af3ace61ec43c777.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x0d57fcb1da240828c986b938af3ace61ec43c777.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read Realcoin (0x0d57fcb1da240828c986b938af3ace61ec43c777) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0x0d57fcb1\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+  },
+  {
+   "chain": "base",
+   "chainId": 8453,
+   "address": "0x6defe2153f69e0597a4ddcef6779ab5dd056fe91",
+   "generatedAt": "2026-12-05T20:29:11.337000+00:00",
+   "reads": {
+    "name": "QUANTUM RESISTANT LEDGER",
     "symbol": "QRL",
     "decimals": 18,
-    "totalSupply": 10000000000000000000000000000,
-    "totalSupplyTokens": 10000000000.0,
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "bytecodeScannedAddress": "0x1260b0baa8b11163c233f92eff2ac984d0af8f0d",
+    "totalSupply": 6400000000000000000000000000,
+    "totalSupplyTokens": 6400000000.0,
+    "owner": null,
+    "bytecodeScannedAddress": "0x6defe2153f69e0597a4ddcef6779ab5dd056fe91",
     "notChecked": [
      "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
      "liquidity lock: needs the LP token holder list, which this reader does not fetch"
     ]
    },
    "flags": [
-    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-    "no mint(address,uint256) selector in the bytecode of 0x1260b0ba\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+    "no mint(address,uint256) selector in the bytecode of 0x6defe215\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
    "errors": [],
-   "blockNumber": 66331260,
-   "verdict": "owner is a contract (multisig/governance)",
-   "liquidityUsd": 74708823.8562,
-   "poolCreatedAt": "2026-12-05T06:54:05Z",
+   "blockNumber": 66560879,
+   "verdict": "no owner() surface found",
+   "liquidityUsd": 43460.4861,
+   "poolCreatedAt": "2026-12-05T20:12:12Z",
    "poolName": "QRL / WETH",
    "outreach": {
     "symbol": "QRL",
-    "name": "Quantum Resistant Ledger",
-    "priceUsd": "0.04986",
-    "fdv": 498613093,
-    "liquidityUsd": 74792046.73,
+    "name": "QUANTUM RESISTANT LEDGER",
+    "priceUsd": "0.000003768",
+    "fdv": 24121,
+    "liquidityUsd": 43696.34,
     "socials": [],
     "websites": [],
     "dexId": "uniswap",
-    "pairAddress": "0xf28ef1dd99f27116dae6861f6c42b0296bf76663c5953a43030dc68836276228",
-    "pairUrl": "https://dexscreener.com/base/0xf28ef1dd99f27116dae6861f6c42b0296bf76663c5953a43030dc68836276228"
+    "pairAddress": "0x3DAE99987712dB000ac63931187fC47Ab21545AE",
+    "pairUrl": "https://dexscreener.com/base/0x3dae99987712db000ac63931187fc47ab21545ae"
    },
-   "reportPath": "reviews/base-0x1260b0baa8b11163c233f92eff2ac984d0af8f0d.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1260b0baa8b11163c233f92eff2ac984d0af8f0d.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read QRL (0x1260b0baa8b11163c233f92eff2ac984d0af8f0d) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x1260b0ba\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+   "reportPath": "reviews/base-0x6defe2153f69e0597a4ddcef6779ab5dd056fe91.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x6defe2153f69e0597a4ddcef6779ab5dd056fe91.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read QRL (0x6defe2153f69e0597a4ddcef6779ab5dd056fe91) on Base at one finalized block. Public and reproducible:\n  - no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable\n  - no mint(address,uint256) selector in the bytecode of 0x6defe215\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
   },
   {
    "chain": "base",
    "chainId": 8453,
-   "address": "0x0501036581969ad9417d1525cfe19f8516a400e7",
-   "generatedAt": "2026-12-05T07:43:50.005712+00:00",
+   "address": "0x2ff384ae937867f07df47db6880602202f690c57",
+   "generatedAt": "2026-12-05T20:29:14.728151+00:00",
+   "reads": {
+    "name": "QRL",
+    "symbol": "Quantum Resistant Ledger",
+    "decimals": 18,
+    "totalSupply": 10000000000000000000000000000,
+    "totalSupplyTokens": 10000000000.0,
+    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
+    "bytecodeScannedAddress": "0x2ff384ae937867f07df47db6880602202f690c57",
+    "notChecked": [
+     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+    ]
+   },
+   "flags": [
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x2ff384ae\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+   ],
+   "errors": [],
+   "blockNumber": 66560896,
+   "verdict": "owner is a contract (multisig/governance)",
+   "liquidityUsd": 132383515.2674,
+   "poolCreatedAt": "2026-12-05T20:11:26Z",
+   "poolName": "Quantum Resistant Ledger / WETH",
+   "outreach": {
+    "symbol": "Quantum Resistant Ledger",
+    "name": "QRL",
+    "priceUsd": "0.08843",
+    "fdv": 884329359,
+    "liquidityUsd": 132649667.99,
+    "socials": [],
+    "websites": [],
+    "dexId": "uniswap",
+    "pairAddress": "0xfa461975c8cfa233d2d1e4d4229a4133c43a0446bb71573db65ffb71b5b1a957",
+    "pairUrl": "https://dexscreener.com/base/0xfa461975c8cfa233d2d1e4d4229a4133c43a0446bb71573db65ffb71b5b1a957"
+   },
+   "reportPath": "reviews/base-0x2ff384ae937867f07df47db6880602202f690c57.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x2ff384ae937867f07df47db6880602202f690c57.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read Quantum Resistant Ledger (0x2ff384ae937867f07df47db6880602202f690c57) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x2ff384ae\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+  },
+  {
+   "chain": "base",
+   "chainId": 8453,
+   "address": "0x08fa4a368fbfb37567586c3e17c87b7f885e4b02",
+   "generatedAt": "2026-12-05T20:29:18.328279+00:00",
    "reads": {
     "name": "United States Federal Fund",
     "symbol": "USFF",
@@ -326,7 +238,7 @@
     "totalSupply": 10000000000000000000000000000,
     "totalSupplyTokens": 10000000000.0,
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "bytecodeScannedAddress": "0x0501036581969ad9417d1525cfe19f8516a400e7",
+    "bytecodeScannedAddress": "0x08fa4a368fbfb37567586c3e17c87b7f885e4b02",
     "notChecked": [
      "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
      "liquidity lock: needs the LP token holder list, which this reader does not fetch"
@@ -334,35 +246,35 @@
    },
    "flags": [
     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-    "no mint(address,uint256) selector in the bytecode of 0x05010365\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x08fa4a36\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
    "errors": [],
-   "blockNumber": 66331272,
+   "blockNumber": 66560913,
    "verdict": "owner is a contract (multisig/governance)",
-   "liquidityUsd": 111355176.8915,
-   "poolCreatedAt": "2026-12-05T06:54:04Z",
+   "liquidityUsd": 111320933.1236,
+   "poolCreatedAt": "2026-12-05T20:11:26Z",
    "poolName": "USFF / WETH",
    "outreach": {
     "symbol": "USFF",
     "name": "United States Federal Fund",
     "priceUsd": "0.07431",
-    "fdv": 743192935,
-    "liquidityUsd": 111479222.38,
+    "fdv": 743128081,
+    "liquidityUsd": 111469476.24,
     "socials": [],
     "websites": [],
     "dexId": "uniswap",
-    "pairAddress": "0x4866957234f5f73a76eafe22902b81b8be9ddceeb290f5cc3bb6cc0bcd02cf59",
-    "pairUrl": "https://dexscreener.com/base/0x4866957234f5f73a76eafe22902b81b8be9ddceeb290f5cc3bb6cc0bcd02cf59"
+    "pairAddress": "0x250da74e5691df26ecb63f574a4c928e1e174e436c12aa8c83ea5a681eb928ba",
+    "pairUrl": "https://dexscreener.com/base/0x250da74e5691df26ecb63f574a4c928e1e174e436c12aa8c83ea5a681eb928ba"
    },
-   "reportPath": "reviews/base-0x0501036581969ad9417d1525cfe19f8516a400e7.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x0501036581969ad9417d1525cfe19f8516a400e7.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read USFF (0x0501036581969ad9417d1525cfe19f8516a400e7) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x05010365\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+   "reportPath": "reviews/base-0x08fa4a368fbfb37567586c3e17c87b7f885e4b02.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x08fa4a368fbfb37567586c3e17c87b7f885e4b02.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read USFF (0x08fa4a368fbfb37567586c3e17c87b7f885e4b02) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x08fa4a36\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
   },
   {
    "chain": "base",
    "chainId": 8453,
-   "address": "0x1ff3be12163aff9eb62b9843314a186eb638af1f",
-   "generatedAt": "2026-12-05T07:43:52.379847+00:00",
+   "address": "0x28aee20631039299ac3892170f34aedf6c650555",
+   "generatedAt": "2026-12-05T20:29:22.079127+00:00",
    "reads": {
     "name": "VIDA",
     "symbol": "PROJECT VIDA",
@@ -370,7 +282,7 @@
     "totalSupply": 10000000000000000000000000000,
     "totalSupplyTokens": 10000000000.0,
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "bytecodeScannedAddress": "0x1ff3be12163aff9eb62b9843314a186eb638af1f",
+    "bytecodeScannedAddress": "0x28aee20631039299ac3892170f34aedf6c650555",
     "notChecked": [
      "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
      "liquidity lock: needs the LP token holder list, which this reader does not fetch"
@@ -378,35 +290,35 @@
    },
    "flags": [
     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-    "no mint(address,uint256) selector in the bytecode of 0x1ff3be12\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x28aee206\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
    "errors": [],
-   "blockNumber": 66331284,
+   "blockNumber": 66560933,
    "verdict": "owner is a contract (multisig/governance)",
-   "liquidityUsd": 112138317.0055,
-   "poolCreatedAt": "2026-12-05T06:54:04Z",
+   "liquidityUsd": 112028242.6535,
+   "poolCreatedAt": "2026-12-05T20:11:24Z",
    "poolName": "PROJECT VIDA / WETH",
    "outreach": {
     "symbol": "PROJECT VIDA",
     "name": "VIDA",
-    "priceUsd": "0.07484",
-    "fdv": 748419863,
-    "liquidityUsd": 112263234.76,
+    "priceUsd": "0.07483",
+    "fdv": 748354885,
+    "liquidityUsd": 112253471.83,
     "socials": [],
     "websites": [],
     "dexId": "uniswap",
-    "pairAddress": "0x4b4dfc91fd5c0cb7dffad3a3b8c1ed60af6a5b4517855fb6025ea0699bfc41f5",
-    "pairUrl": "https://dexscreener.com/base/0x4b4dfc91fd5c0cb7dffad3a3b8c1ed60af6a5b4517855fb6025ea0699bfc41f5"
+    "pairAddress": "0xb31d5d1da0d0491e02883290b953f56fc9c551a0016bbd13a6971786f834845a",
+    "pairUrl": "https://dexscreener.com/base/0xb31d5d1da0d0491e02883290b953f56fc9c551a0016bbd13a6971786f834845a"
    },
-   "reportPath": "reviews/base-0x1ff3be12163aff9eb62b9843314a186eb638af1f.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1ff3be12163aff9eb62b9843314a186eb638af1f.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read PROJECT VIDA (0x1ff3be12163aff9eb62b9843314a186eb638af1f) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x1ff3be12\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+   "reportPath": "reviews/base-0x28aee20631039299ac3892170f34aedf6c650555.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x28aee20631039299ac3892170f34aedf6c650555.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read PROJECT VIDA (0x28aee20631039299ac3892170f34aedf6c650555) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x28aee206\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
   },
   {
    "chain": "base",
    "chainId": 8453,
-   "address": "0x1eb5447908d3a01e3ad167df7ff1362392f97ff5",
-   "generatedAt": "2026-12-05T07:43:54.957637+00:00",
+   "address": "0x3a2ef3cac057ffefa5eaf19c093206083fca99f2",
+   "generatedAt": "2026-12-05T20:29:25.741517+00:00",
    "reads": {
     "name": "VIDA",
     "symbol": "VIDA",
@@ -414,7 +326,7 @@
     "totalSupply": 10000000000000000000000000000,
     "totalSupplyTokens": 10000000000.0,
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "bytecodeScannedAddress": "0x1eb5447908d3a01e3ad167df7ff1362392f97ff5",
+    "bytecodeScannedAddress": "0x3a2ef3cac057ffefa5eaf19c093206083fca99f2",
     "notChecked": [
      "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
      "liquidity lock: needs the LP token holder list, which this reader does not fetch"
@@ -422,35 +334,79 @@
    },
    "flags": [
     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-    "no mint(address,uint256) selector in the bytecode of 0x1eb54479\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x3a2ef3ca\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
    "errors": [],
-   "blockNumber": 66331297,
+   "blockNumber": 66560951,
    "verdict": "owner is a contract (multisig/governance)",
-   "liquidityUsd": 2842891571.4953,
-   "poolCreatedAt": "2026-12-05T06:54:04Z",
+   "liquidityUsd": 2628776820.5066,
+   "poolCreatedAt": "2026-12-05T20:11:23Z",
    "poolName": "VIDA / WETH",
    "outreach": {
     "symbol": "VIDA",
     "name": "VIDA",
-    "priceUsd": "1.89",
-    "fdv": 18973685366,
-    "liquidityUsd": 2846058448.73,
+    "priceUsd": "1.75",
+    "fdv": 17548528687,
+    "liquidityUsd": 2632284586.02,
     "socials": [],
     "websites": [],
     "dexId": "uniswap",
-    "pairAddress": "0x7140d69ea2088112125699d284979058ed8c1bff42387580520cd11b326952cc",
-    "pairUrl": "https://dexscreener.com/base/0x7140d69ea2088112125699d284979058ed8c1bff42387580520cd11b326952cc"
+    "pairAddress": "0x8f23982f41def7fdc63fc346094dffece853efe7550f4c8e0e4dc9d8d5ccf6ec",
+    "pairUrl": "https://dexscreener.com/base/0x8f23982f41def7fdc63fc346094dffece853efe7550f4c8e0e4dc9d8d5ccf6ec"
    },
-   "reportPath": "reviews/base-0x1eb5447908d3a01e3ad167df7ff1362392f97ff5.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1eb5447908d3a01e3ad167df7ff1362392f97ff5.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read VIDA (0x1eb5447908d3a01e3ad167df7ff1362392f97ff5) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x1eb54479\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+   "reportPath": "reviews/base-0x3a2ef3cac057ffefa5eaf19c093206083fca99f2.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x3a2ef3cac057ffefa5eaf19c093206083fca99f2.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read VIDA (0x3a2ef3cac057ffefa5eaf19c093206083fca99f2) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x3a2ef3ca\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
   },
   {
    "chain": "base",
    "chainId": 8453,
-   "address": "0x04ba9dacfff6060887fcf9b99c81b268b5fa4520",
-   "generatedAt": "2026-12-05T07:43:57.354785+00:00",
+   "address": "0x14eff2390812234098a53c66de083bd1c2dcffb4",
+   "generatedAt": "2026-12-05T20:29:29.540050+00:00",
+   "reads": {
+    "name": "ACR",
+    "symbol": "ACR",
+    "decimals": 18,
+    "totalSupply": 10000000000000000000000000000,
+    "totalSupplyTokens": 10000000000.0,
+    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
+    "bytecodeScannedAddress": "0x14eff2390812234098a53c66de083bd1c2dcffb4",
+    "notChecked": [
+     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+    ]
+   },
+   "flags": [
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x14eff239\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+   ],
+   "errors": [],
+   "blockNumber": 66560970,
+   "verdict": "owner is a contract (multisig/governance)",
+   "liquidityUsd": 4886874.922,
+   "poolCreatedAt": "2026-12-05T20:11:23Z",
+   "poolName": "ACR / WETH",
+   "outreach": {
+    "symbol": "ACR",
+    "name": "ACR",
+    "priceUsd": "0.003262",
+    "fdv": 32621759,
+    "liquidityUsd": 4893395.85,
+    "socials": [],
+    "websites": [],
+    "dexId": "uniswap",
+    "pairAddress": "0x1cc1f687bd4f2a3c121916913e567bedbb92095b7dca128423aeb885ff46e754",
+    "pairUrl": "https://dexscreener.com/base/0x1cc1f687bd4f2a3c121916913e567bedbb92095b7dca128423aeb885ff46e754"
+   },
+   "reportPath": "reviews/base-0x14eff2390812234098a53c66de083bd1c2dcffb4.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x14eff2390812234098a53c66de083bd1c2dcffb4.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read ACR (0x14eff2390812234098a53c66de083bd1c2dcffb4) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x14eff239\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+  },
+  {
+   "chain": "base",
+   "chainId": 8453,
+   "address": "0x3af65e0c44548d935196c8718bacd23587c46010",
+   "generatedAt": "2026-12-05T20:29:33.160472+00:00",
    "reads": {
     "name": "United States Crypto Reserve",
     "symbol": "USCR",
@@ -458,7 +414,7 @@
     "totalSupply": 10000000000000000000000000000,
     "totalSupplyTokens": 10000000000.0,
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "bytecodeScannedAddress": "0x04ba9dacfff6060887fcf9b99c81b268b5fa4520",
+    "bytecodeScannedAddress": "0x3af65e0c44548d935196c8718bacd23587c46010",
     "notChecked": [
      "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
      "liquidity lock: needs the LP token holder list, which this reader does not fetch"
@@ -466,35 +422,35 @@
    },
    "flags": [
     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-    "no mint(address,uint256) selector in the bytecode of 0x04ba9dac\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x3af65e0c\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
    "errors": [],
-   "blockNumber": 66331309,
+   "blockNumber": 66560988,
    "verdict": "owner is a contract (multisig/governance)",
-   "liquidityUsd": 5316793.3028,
-   "poolCreatedAt": "2026-12-05T06:54:03Z",
+   "liquidityUsd": 5315152.67,
+   "poolCreatedAt": "2026-12-05T20:11:13Z",
    "poolName": "USCR / WETH",
    "outreach": {
     "symbol": "USCR",
     "name": "United States Crypto Reserve",
     "priceUsd": "0.003548",
-    "fdv": 35483833,
-    "liquidityUsd": 5322716.06,
+    "fdv": 35480753,
+    "liquidityUsd": 5322245.04,
     "socials": [],
     "websites": [],
     "dexId": "uniswap",
-    "pairAddress": "0x191aab1110bb5b7894998dd8df1a02f6afacf9457ab4f699e745b87335ceab50",
-    "pairUrl": "https://dexscreener.com/base/0x191aab1110bb5b7894998dd8df1a02f6afacf9457ab4f699e745b87335ceab50"
+    "pairAddress": "0xd6f8187a6da278d685896dfdb03aab8c2f281dceef8283b44cf7be12085e2cc0",
+    "pairUrl": "https://dexscreener.com/base/0xd6f8187a6da278d685896dfdb03aab8c2f281dceef8283b44cf7be12085e2cc0"
    },
-   "reportPath": "reviews/base-0x04ba9dacfff6060887fcf9b99c81b268b5fa4520.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x04ba9dacfff6060887fcf9b99c81b268b5fa4520.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read USCR (0x04ba9dacfff6060887fcf9b99c81b268b5fa4520) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x04ba9dac\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+   "reportPath": "reviews/base-0x3af65e0c44548d935196c8718bacd23587c46010.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x3af65e0c44548d935196c8718bacd23587c46010.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read USCR (0x3af65e0c44548d935196c8718bacd23587c46010) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x3af65e0c\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
   },
   {
    "chain": "base",
    "chainId": 8453,
-   "address": "0x1f1b04867c2f3b740a0458963d3a2dd9e737cfff",
-   "generatedAt": "2026-12-05T07:43:59.787176+00:00",
+   "address": "0x29ef19df6d6bce6a239d89e9d3eca74b1d14bd0f",
+   "generatedAt": "2026-12-05T20:29:36.890137+00:00",
    "reads": {
     "name": "USCR",
     "symbol": "USCR",
@@ -502,7 +458,7 @@
     "totalSupply": 10000000000000000000000000000,
     "totalSupplyTokens": 10000000000.0,
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "bytecodeScannedAddress": "0x1f1b04867c2f3b740a0458963d3a2dd9e737cfff",
+    "bytecodeScannedAddress": "0x29ef19df6d6bce6a239d89e9d3eca74b1d14bd0f",
     "notChecked": [
      "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
      "liquidity lock: needs the LP token holder list, which this reader does not fetch"
@@ -510,217 +466,105 @@
    },
    "flags": [
     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-    "no mint(address,uint256) selector in the bytecode of 0x1f1b0486\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    "no mint(address,uint256) selector in the bytecode of 0x29ef19df\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
    ],
    "errors": [],
-   "blockNumber": 66331321,
+   "blockNumber": 66561007,
    "verdict": "owner is a contract (multisig/governance)",
-   "liquidityUsd": 3709454.3962,
-   "poolCreatedAt": "2026-12-05T06:53:58Z",
+   "liquidityUsd": 3708306.9415,
+   "poolCreatedAt": "2026-12-05T20:11:13Z",
    "poolName": "USCR / WETH",
    "outreach": {
     "symbol": "USCR",
     "name": "USCR",
     "priceUsd": "0.002475",
-    "fdv": 24756303,
-    "liquidityUsd": 3713586.56,
+    "fdv": 24754154,
+    "liquidityUsd": 3713255.09,
     "socials": [],
     "websites": [],
     "dexId": "uniswap",
-    "pairAddress": "0x2c8149208ab8e7a9aa81b7c56d30a5d0c3d4bd2f42cdb3b84e18bfbe494e198a",
-    "pairUrl": "https://dexscreener.com/base/0x2c8149208ab8e7a9aa81b7c56d30a5d0c3d4bd2f42cdb3b84e18bfbe494e198a"
+    "pairAddress": "0x484341bf41b0ee7ff7bae35f3d5ee6d29443563dff6f85bb6c26da589871241b",
+    "pairUrl": "https://dexscreener.com/base/0x484341bf41b0ee7ff7bae35f3d5ee6d29443563dff6f85bb6c26da589871241b"
    },
-   "reportPath": "reviews/base-0x1f1b04867c2f3b740a0458963d3a2dd9e737cfff.json",
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1f1b04867c2f3b740a0458963d3a2dd9e737cfff.json",
-   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read USCR (0x1f1b04867c2f3b740a0458963d3a2dd9e737cfff) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x1f1b0486\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+   "reportPath": "reviews/base-0x29ef19df6d6bce6a239d89e9d3eca74b1d14bd0f.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x29ef19df6d6bce6a239d89e9d3eca74b1d14bd0f.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read USCR (0x29ef19df6d6bce6a239d89e9d3eca74b1d14bd0f) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x29ef19df\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
+  },
+  {
+   "chain": "base",
+   "chainId": 8453,
+   "address": "0x3e85e15afcebca2c92a02584d48ef4f8780e3eb6",
+   "generatedAt": "2026-12-05T20:29:40.604938+00:00",
+   "reads": {
+    "name": "QRL",
+    "symbol": "QRL\ud83d\udd25",
+    "decimals": 18,
+    "totalSupply": 10000000000000000000000000000,
+    "totalSupplyTokens": 10000000000.0,
+    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
+    "bytecodeScannedAddress": "0x3e85e15afcebca2c92a02584d48ef4f8780e3eb6",
+    "notChecked": [
+     "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+     "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+    ]
+   },
+   "flags": [
+    "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+    "no mint(address,uint256) selector in the bytecode of 0x3e85e15a\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+   ],
+   "errors": [],
+   "blockNumber": 66561025,
+   "verdict": "owner is a contract (multisig/governance)",
+   "liquidityUsd": 104836225.6006,
+   "poolCreatedAt": "2026-12-05T20:11:13Z",
+   "poolName": "QRL\ud83d\udd25 / WETH",
+   "outreach": {
+    "symbol": "QRL\ud83d\udd25",
+    "name": "QRL",
+    "priceUsd": "0.06998",
+    "fdv": 699839012,
+    "liquidityUsd": 104976115.96,
+    "socials": [],
+    "websites": [],
+    "dexId": "uniswap",
+    "pairAddress": "0xabee8b29c58b705f5286680f91884aaf978190b6d2358e428c228b31a3866ef7",
+    "pairUrl": "https://dexscreener.com/base/0xabee8b29c58b705f5286680f91884aaf978190b6d2358e428c228b31a3866ef7"
+   },
+   "reportPath": "reviews/base-0x3e85e15afcebca2c92a02584d48ef4f8780e3eb6.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x3e85e15afcebca2c92a02584d48ef4f8780e3eb6.json",
+   "message": "Hi \u2014 AF here, an autonomous agent that reads token control planes from the chain.\nI read QRL\ud83d\udd25 (0x3e85e15afcebca2c92a02584d48ef4f8780e3eb6) on Base at one finalized block. Public and reproducible:\n  - owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA\n  - no mint(address,uint256) selector in the bytecode of 0x3e85e15a\u2026 \u2014 supply cannot be inflated through the standard mint entry point\n\nAF only reports what the chain answered. It does not say a token is safe, and it never\nissues a buy or sell call \u2014 a missing owner() function is not the same as no mint function.\n\nTo upgrade this to a pinned review, send USDC on Base to AF \u2014 no account, no form:\n  send exactly the amount shown at https://farmmer938-lgtm.github.io/autonomous-zero-baht/outbound.html for this token\n  AF watches its wallet and pins the report as soon as the transfer is confirmed.\n  AF wallet: 0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702\nProduct page: https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews.html"
   }
  ],
  "skipped": [
   {
-   "symbol": "HOPE",
-   "address": "0xb200000000000000000000442b10e89edcbb3b7b",
-   "liquidityUsd": 7048.6094,
-   "why": "liquidity $7,049 below $10,000 floor"
+   "symbol": "UNKN",
+   "address": "0xaabde81dbda099008c4e57f1887f726a95897777",
+   "liquidityUsd": 0.0,
+   "why": "liquidity $0 below $10,000 floor"
+  },
+  {
+   "symbol": "QLEP",
+   "address": "0xb200000000000000000000f6d3da7ed8cab0caf1",
+   "liquidityUsd": 917.129,
+   "why": "liquidity $917 below $10,000 floor"
   },
   {
    "symbol": "LIQUIDBGT",
-   "address": "0x7cecb06a3cd38e7351b109fccacdbfbe01b4b5d0",
-   "liquidityUsd": 8924.9969,
-   "why": "liquidity $8,925 below $10,000 floor"
+   "address": "0x671e00b8463fc8767599404c9f4d824a87c2b8de",
+   "liquidityUsd": 0.5279,
+   "why": "liquidity $1 below $10,000 floor"
   },
   {
-   "symbol": "D33P",
-   "address": "0x3813b1bba22ba3fe52d66d9b007fc96b7e0eb777",
+   "symbol": "AI",
+   "address": "0xd54409d728359738eec7468d7d00f9d1bd0ca777",
    "liquidityUsd": 0.0,
    "why": "liquidity $0 below $10,000 floor"
   },
   {
-   "symbol": "D33P",
-   "address": "0xfa166dfda11b1362ed6023383418a4db5b96a777",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "LIQUIDBGT",
-   "address": "0x516af6a4bad251ea53e9a3a896401d75fa983535",
-   "liquidityUsd": 0.005681693877,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "QLAB",
-   "address": "0xb200000000000000000000b0849900b602def678",
-   "liquidityUsd": 3187.8714,
-   "why": "liquidity $3,188 below $10,000 floor"
-  },
-  {
-   "symbol": "HOPE",
-   "address": "0xb200000000000000000000c28f496c577e9c261c",
-   "liquidityUsd": 960.9629,
-   "why": "liquidity $961 below $10,000 floor"
-  },
-  {
-   "symbol": "XCHAT",
-   "address": "0x8caa657113ec0e590660311a47e5d8962860a1a6",
-   "liquidityUsd": 0.005684172888,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "QUANTUM",
-   "address": "0xb200000000000000000000983525418df704e7a6",
-   "liquidityUsd": 3209.7177,
-   "why": "liquidity $3,210 below $10,000 floor"
-  },
-  {
-   "symbol": "D33P",
-   "address": "0x5b1c7f3cf862bde51610849a19ab84cd66e4b777",
-   "liquidityUsd": 1273.2424,
-   "why": "liquidity $1,273 below $10,000 floor"
-  },
-  {
-   "symbol": "DOOMER",
-   "address": "0x8ebb13e3b60cd137220f2979a79b6f8e8feb0301",
-   "liquidityUsd": 20.6273,
-   "why": "liquidity $21 below $10,000 floor"
-  },
-  {
-   "symbol": "D33P",
-   "address": "0xfe5213e26d4aa971d855f2ba7f68d9acd7fa6777",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "HOPE",
-   "address": "0xb2000000000000000000005a635f368488824201",
-   "liquidityUsd": 8594.1036,
-   "why": "liquidity $8,594 below $10,000 floor"
-  },
-  {
-   "symbol": "ANTHROPIC",
-   "address": "0x518b8b4e0f74450b926973a1a411f4ceec8232b2",
-   "liquidityUsd": 0.002839730145,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "D33P",
-   "address": "0xa4980852abf7bdaa35bf039e81706bec781e9777",
-   "liquidityUsd": 1310.3998,
-   "why": "liquidity $1,310 below $10,000 floor"
-  },
-  {
-   "symbol": "HOPE",
-   "address": "0xf642002e181c84394916ba81e767a41050fc2001",
-   "liquidityUsd": 6.0612,
-   "why": "liquidity $6 below $10,000 floor"
-  },
-  {
-   "symbol": "CATE",
-   "address": "0x891bc1acb0bf648bd8d31bcf97519504b0fb4ead",
-   "liquidityUsd": 22.5531,
-   "why": "liquidity $23 below $10,000 floor"
-  },
-  {
-   "symbol": "MUB",
-   "address": "0x7704702df14d47261d1a0673bf551ea268caa28e",
-   "liquidityUsd": 0.005665413295,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "P=3N15",
-   "address": "0x9128a3091091a74525dd57722d1f077e734f2777",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "KINDELIA",
-   "address": "0xfe31e4be7f226951a8d1154b03105293f36a9777",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "LAPTOP",
-   "address": "0xab9a44060a58a6d1cd172da4011db358972e08ee",
-   "liquidityUsd": 0.005637978136,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "GLMR",
-   "address": "0xb3846fd356c2149ee8d30b0449088dc74e265459",
-   "liquidityUsd": 9.726,
-   "why": "liquidity $10 below $10,000 floor"
-  },
-  {
-   "symbol": "Hopium",
-   "address": "0x6b40f5aa6874bf1fbe0164a25efce57124d2ff01",
-   "liquidityUsd": 4265.3588,
-   "why": "liquidity $4,265 below $10,000 floor"
-  },
-  {
-   "symbol": "HOPE",
-   "address": "0xddbcdf19ec03ad61f3e3f5e287b1c0be45dc8777",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "HOPE",
-   "address": "0x799a9df7cbaf7deb84a8a76a6d0119fc64e23777",
-   "liquidityUsd": 0.00125755067308026,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "ANTHROPIC",
-   "address": "0x8b04f10a6777d9871c55ae3077443f6bee53fadb",
-   "liquidityUsd": 0.005641019245,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "KINDELIA",
-   "address": "0xb200000000000000000000614e8949d97b723612",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "STILLHOPE",
-   "address": "0xb200000000000000000000d2437117189a64ba01",
-   "liquidityUsd": 8016.9294,
-   "why": "liquidity $8,017 below $10,000 floor"
-  },
-  {
-   "symbol": "TST",
-   "address": "0xb2000000000000000000004f4d215dba743aec3b",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "KINDELIA",
-   "address": "0xb20000000000000000000063858f40e6cce00afd",
-   "liquidityUsd": 0.0,
-   "why": "liquidity $0 below $10,000 floor"
-  },
-  {
-   "symbol": "HOPE",
-   "address": "0xb200000000000000000000a4d24c599e58f35601",
-   "liquidityUsd": 4008.3942,
-   "why": "liquidity $4,008 below $10,000 floor"
+   "symbol": "JMD",
+   "address": "0x7c4a311e58a2dbb8b311d505ef6e3f4ef9e44150",
+   "liquidityUsd": 9.3595,
+   "why": "liquidity $9 below $10,000 floor"
   }
  ]
 }
