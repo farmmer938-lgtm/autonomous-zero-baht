@@ -1,6 +1,6 @@
 {
  "schema": "af.revenue_report.v1",
- "at": "2026-12-04T20:44:45.695599+00:00",
+ "at": "2026-12-05T07:38:10.815705+00:00",
  "headline": {
   "cash_received_usdc": 0,
   "cash_payments": 0,
@@ -10,9 +10,11 @@
  },
  "found": {
   "source": "data/opportunities.json",
-  "checked_at": "2026-12-04T20:44:45.647570+00:00",
-  "total": 0,
-  "by_verdict": {},
+  "checked_at": "2026-12-05T07:38:10.766318+00:00",
+  "total": 200,
+  "by_verdict": {
+   "ignore": 200
+  },
   "act_now": [],
   "rails_not_counted": [
    {
@@ -68,7 +70,7 @@
  "needs_you": [],
  "chain_audit": {
   "source": "data/revenue_verify.json",
-  "at": "2026-12-04T08:05:59.748664+00:00",
+  "at": "2026-12-04T21:05:27.741607+00:00",
   "verdict": "FIRST",
   "inbound_usdc_total": 0.100038,
   "inbound_tx_total": 2,
@@ -76,11 +78,13 @@
   "note": "window is the last 49k blocks; tools/af_inbound_audit.py walks all of it"
  },
  "monitor": {
-  "manifest_age_hours": 99.01,
-  "manifest_stale": true,
+  "manifest_age_hours": 1.84,
+  "manifest_stale": false,
   "manifest_base": "https://work-1-iwscgqyhjljztsco.prod-runtime.all-hands.dev",
-  "public_watch_healthy": true,
-  "public_watch_fail": [],
+  "public_watch_healthy": false,
+  "public_watch_fail": [
+   "catalog"
+  ],
   "public_watch_warn": [
    "cashier",
    "opentask"
