@@ -1,6 +1,6 @@
 # AF revenue report
 
-generated 2026-12-09T03:45:42.998022+00:00
+generated 2026-12-09T20:47:42.341638+00:00
 
 | number | value |
 |---|---|
@@ -13,7 +13,7 @@ generated 2026-12-09T03:45:42.998022+00:00
 
 ## Found
 
-200 listings, checked 2026-12-09T03:45:42.957230+00:00 — ignore: 200
+50 listings, checked 2026-12-09T20:47:42.293488+00:00 — ignore: 50
 
 - nothing payable today
 
@@ -27,8 +27,8 @@ generated 2026-12-09T03:45:42.998022+00:00
 
 ## Monitor
 
-- paid host manifest: 73.8h old — **STALE** (https://work-1-mgwjcwetqocrrdwg.prod-runtime.all-hands.dev)
-- public watch healthy: False (fail 1, warn 2)
+- paid host manifest: 9.87h old — **STALE** (https://work-1-rdkjqqdecykzdapu.prod-runtime.all-hands.dev)
+- public watch healthy: False (fail 1, warn 1)
 - workflow runs seen: 20, failed: 0
 
 ## Chain audit (wider than the ledger)
