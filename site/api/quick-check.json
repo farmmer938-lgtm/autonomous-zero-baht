@@ -1,271 +1,271 @@
 {
  "schema": "af.api.quickcheck.v1",
- "generatedAt": "2026-12-10T22:41:05.935223+00:00",
+ "generatedAt": "2026-12-11T15:03:54.660077+00:00",
  "count": 12,
  "network": "base",
  "free": true,
  "rows": [
   {
    "chain": "base",
-   "address": "0x38fe3ce6570b87a39354d2401d70fe8c3607c5b6",
-   "symbol": "National Oil Fund",
-   "name": "NOF",
+   "address": "0x6dba851aa13bf5cf2f9d2dfc661806354e0e2777",
+   "symbol": "STONKEX",
+   "name": "The Stonks Exchange",
    "decimals": 18,
-   "liquidityUsd": 52007741.766,
-   "poolCreatedAt": "2026-12-10T22:32:34Z",
+   "liquidityUsd": 14332.966,
+   "poolCreatedAt": "2026-12-11T14:57:57Z",
+   "controlPlane": {
+    "flags": [
+     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+     "no mint(address,uint256) selector in the bytecode of 0x6dba851a\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    ],
+    "verdict": "no owner() surface found",
+    "owner": null,
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x6dba851aa13bf5cf2f9d2dfc661806354e0e2777.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0x7516eb33454f1ba94ae1300ab08c98596f51dc62",
+   "symbol": "ZOO",
+   "name": "Zoocoin",
+   "decimals": 18,
+   "liquidityUsd": 17205.1243,
+   "poolCreatedAt": "2026-12-11T14:57:53Z",
+   "controlPlane": {
+    "flags": [
+     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+     "no mint(address,uint256) selector in the bytecode of 0x7516eb33\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    ],
+    "verdict": "no owner() surface found",
+    "owner": null,
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x7516eb33454f1ba94ae1300ab08c98596f51dc62.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0x4b2d6b68561618ce33efd8e963b4e01a65413187",
+   "symbol": "CLAUDIA",
+   "name": "CLAUDIA",
+   "decimals": 18,
+   "liquidityUsd": 116121.8902,
+   "poolCreatedAt": "2026-12-11T14:57:45Z",
+   "controlPlane": {
+    "flags": [
+     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+     "no mint(address,uint256) selector in the bytecode of 0x4b2d6b68\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    ],
+    "verdict": "no owner() surface found",
+    "owner": null,
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x4b2d6b68561618ce33efd8e963b4e01a65413187.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0xa20bb87a172246ae618cc85e19d2fd7efcffde85",
+   "symbol": "CYPH",
+   "name": "Cypherpunk Technologies",
+   "decimals": 18,
+   "liquidityUsd": 8081481.9801,
+   "poolCreatedAt": "2026-12-11T14:55:43Z",
    "controlPlane": {
     "flags": [
      "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x38fe3ce6\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+    ],
+    "verdict": "owner is a contract (multisig/governance) \u00b7 mint still present",
+    "owner": "0xc7b5cfe1e8dbdcf51ee0a2a78352175e46db2303",
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xa20bb87a172246ae618cc85e19d2fd7efcffde85.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0x034e23cfe4e061b03c2e80c2b54b5088b67ea777",
+   "symbol": "AERO",
+   "name": "Aero",
+   "decimals": 18,
+   "liquidityUsd": 23527.0997,
+   "poolCreatedAt": "2026-12-11T14:51:50Z",
+   "controlPlane": {
+    "flags": [
+     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+     "no mint(address,uint256) selector in the bytecode of 0x034e23cf\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    ],
+    "verdict": "no owner() surface found",
+    "owner": null,
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x034e23cfe4e061b03c2e80c2b54b5088b67ea777.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0xb200000000000000000000801561f2528ecacc30",
+   "symbol": "GEP",
+   "name": "Global Energy Price",
+   "decimals": 18,
+   "liquidityUsd": 46989.5423,
+   "poolCreatedAt": "2026-12-11T14:49:07Z",
+   "controlPlane": {
+    "flags": [
+     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
+     "no mint(address,uint256) selector in the bytecode of 0xb2000000\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    ],
+    "verdict": "no owner() surface found",
+    "owner": null,
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xb200000000000000000000801561f2528ecacc30.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0x4555a21ae86548acc90afdb337dfce7a8e87aba3",
+   "symbol": "DOGEMAXX",
+   "name": "Doge Maxxim",
+   "decimals": 18,
+   "liquidityUsd": 17401.0604,
+   "poolCreatedAt": "2026-12-11T14:46:02Z",
+   "controlPlane": {
+    "flags": [
+     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+     "no mint(address,uint256) selector in the bytecode of 0x4555a21a\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "owner is a contract (multisig/governance)",
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x38fe3ce6570b87a39354d2401d70fe8c3607c5b6.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x4555a21ae86548acc90afdb337dfce7a8e87aba3.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x30d8eedb2cf8d76556d422084da8032d05cb9b01",
-   "symbol": "USFF",
-   "name": "United States Federal Fund",
-   "decimals": 18,
-   "liquidityUsd": 110788334.0473,
-   "poolCreatedAt": "2026-12-10T22:32:24Z",
-   "controlPlane": {
-    "flags": [
-     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x30d8eedb\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-    ],
-    "verdict": "owner is a contract (multisig/governance)",
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "ownerIsContract": null,
-    "upgradeable": null
-   },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x30d8eedb2cf8d76556d422084da8032d05cb9b01.json",
-   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
-   "notA": "not a safety guarantee, not a buy or sell call"
-  },
-  {
-   "chain": "base",
-   "address": "0x2aa968d7e67a3d509611696cd30568f0ae2da72f",
-   "symbol": "Nation\u200aal Oi\u200al Tru\u200as\u200at Fu\u200an\u200ad",
-   "name": "NOTF",
-   "decimals": 18,
-   "liquidityUsd": 2087647.7777,
-   "poolCreatedAt": "2026-12-10T22:32:21Z",
-   "controlPlane": {
-    "flags": [
-     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x2aa968d7\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-    ],
-    "verdict": "owner is a contract (multisig/governance)",
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "ownerIsContract": null,
-    "upgradeable": null
-   },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x2aa968d7e67a3d509611696cd30568f0ae2da72f.json",
-   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
-   "notA": "not a safety guarantee, not a buy or sell call"
-  },
-  {
-   "chain": "base",
-   "address": "0x1786504488f0f50340db20c18f492220cc388bbc",
-   "symbol": "WBR",
-   "name": "World Bitcoin Reserve",
-   "decimals": 18,
-   "liquidityUsd": 794430.8977,
-   "poolCreatedAt": "2026-12-10T22:32:21Z",
-   "controlPlane": {
-    "flags": [
-     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x17865044\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-    ],
-    "verdict": "owner is a contract (multisig/governance)",
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "ownerIsContract": null,
-    "upgradeable": null
-   },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1786504488f0f50340db20c18f492220cc388bbc.json",
-   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
-   "notA": "not a safety guarantee, not a buy or sell call"
-  },
-  {
-   "chain": "base",
-   "address": "0x3cbda256af29361985f0f2f5de7c3eceeed97e17",
-   "symbol": "ACR\ud83d\udd25",
-   "name": "ACR",
-   "decimals": 18,
-   "liquidityUsd": 134227549.8883,
-   "poolCreatedAt": "2026-12-10T22:32:20Z",
-   "controlPlane": {
-    "flags": [
-     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x3cbda256\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-    ],
-    "verdict": "owner is a contract (multisig/governance)",
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "ownerIsContract": null,
-    "upgradeable": null
-   },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x3cbda256af29361985f0f2f5de7c3eceeed97e17.json",
-   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
-   "notA": "not a safety guarantee, not a buy or sell call"
-  },
-  {
-   "chain": "base",
-   "address": "0x3cf374044ab140101bd55bf02e0509099213f9ef",
-   "symbol": "UNITED GOLD RESERVE",
-   "name": "AU79",
-   "decimals": 18,
-   "liquidityUsd": 118914357.7496,
-   "poolCreatedAt": "2026-12-10T22:32:19Z",
-   "controlPlane": {
-    "flags": [
-     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x3cf37404\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-    ],
-    "verdict": "owner is a contract (multisig/governance)",
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "ownerIsContract": null,
-    "upgradeable": null
-   },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x3cf374044ab140101bd55bf02e0509099213f9ef.json",
-   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
-   "notA": "not a safety guarantee, not a buy or sell call"
-  },
-  {
-   "chain": "base",
-   "address": "0x10de371eb0348e0cb7af5a4a309507ff8a1f2609",
-   "symbol": "AU79",
-   "name": "AU79",
-   "decimals": 18,
-   "liquidityUsd": 1113399.5118,
-   "poolCreatedAt": "2026-12-10T22:32:19Z",
-   "controlPlane": {
-    "flags": [
-     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x10de371e\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-    ],
-    "verdict": "owner is a contract (multisig/governance)",
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "ownerIsContract": null,
-    "upgradeable": null
-   },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x10de371eb0348e0cb7af5a4a309507ff8a1f2609.json",
-   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
-   "notA": "not a safety guarantee, not a buy or sell call"
-  },
-  {
-   "chain": "base",
-   "address": "0x0898c30e57b4bd402270c12b6e411cfba8aef426",
-   "symbol": "USCR",
-   "name": "United States Crypto Reserve",
-   "decimals": 18,
-   "liquidityUsd": 5305674.8542,
-   "poolCreatedAt": "2026-12-10T22:32:08Z",
-   "controlPlane": {
-    "flags": [
-     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x0898c30e\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
-    ],
-    "verdict": "owner is a contract (multisig/governance)",
-    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
-    "ownerIsContract": null,
-    "upgradeable": null
-   },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x0898c30e57b4bd402270c12b6e411cfba8aef426.json",
-   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
-   "notA": "not a safety guarantee, not a buy or sell call"
-  },
-  {
-   "chain": "base",
-   "address": "0x340c7cd4ccb2092560b12e8b8eca8e241528d770",
+   "address": "0x14e0989fa9c49930b195433ad1635791db2e59db",
    "symbol": "NOF",
    "name": "National Oil Fund",
    "decimals": 18,
-   "liquidityUsd": 5840226.9788,
-   "poolCreatedAt": "2026-12-10T22:32:07Z",
+   "liquidityUsd": 73050034.4007,
+   "poolCreatedAt": "2026-12-11T14:45:26Z",
    "controlPlane": {
     "flags": [
      "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x340c7cd4\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "no mint(address,uint256) selector in the bytecode of 0x14e0989f\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "owner is a contract (multisig/governance)",
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x340c7cd4ccb2092560b12e8b8eca8e241528d770.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x14e0989fa9c49930b195433ad1635791db2e59db.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x384ffa0483342d83eb9c9ae4461b10d8e10995ff",
-   "symbol": "PROJECT VIDA",
-   "name": "VIDA",
+   "address": "0x01efb61f45d4fd1ebfd3414b528bc5f8eaaf2edc",
+   "symbol": "NOF",
+   "name": "National Oil Fund",
    "decimals": 18,
-   "liquidityUsd": 112028231.1712,
-   "poolCreatedAt": "2026-12-10T22:32:07Z",
+   "liquidityUsd": 5812984.013,
+   "poolCreatedAt": "2026-12-11T14:45:26Z",
    "controlPlane": {
     "flags": [
      "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x384ffa04\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "no mint(address,uint256) selector in the bytecode of 0x01efb61f\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "owner is a contract (multisig/governance)",
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x384ffa0483342d83eb9c9ae4461b10d8e10995ff.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x01efb61f45d4fd1ebfd3414b528bc5f8eaaf2edc.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x1cf6415b87dea16eb39cfa514e15c21a287957b3",
-   "symbol": "USRB",
-   "name": "United States Bitcoin Reserve (USBR)",
+   "address": "0x2b849892d563facbf38c2bc497dad1eb32805450",
+   "symbol": "National Bitcoin Reserve",
+   "name": "NBR",
    "decimals": 18,
-   "liquidityUsd": 1306221.5526,
-   "poolCreatedAt": "2026-12-10T22:32:06Z",
+   "liquidityUsd": 47738087.3205,
+   "poolCreatedAt": "2026-12-11T14:45:26Z",
    "controlPlane": {
     "flags": [
      "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x1cf6415b\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "no mint(address,uint256) selector in the bytecode of 0x2b849892\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "owner is a contract (multisig/governance)",
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1cf6415b87dea16eb39cfa514e15c21a287957b3.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x2b849892d563facbf38c2bc497dad1eb32805450.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x216fde9a98d168dd09b7b356e250e09a96cec4c0",
-   "symbol": "National Oil Asset Fund",
-   "name": "NOAF",
+   "address": "0x2a31930ab439ca9e1b62d1a2cd9032bdac7e1941",
+   "symbol": "UNITED GOLD RESERVE",
+   "name": "AU79",
    "decimals": 18,
-   "liquidityUsd": 1856848.1616,
-   "poolCreatedAt": "2026-12-10T22:32:06Z",
+   "liquidityUsd": 118827322.644,
+   "poolCreatedAt": "2026-12-11T14:45:26Z",
    "controlPlane": {
     "flags": [
      "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
-     "no mint(address,uint256) selector in the bytecode of 0x216fde9a\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "no mint(address,uint256) selector in the bytecode of 0x2a31930a\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "owner is a contract (multisig/governance)",
     "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x216fde9a98d168dd09b7b356e250e09a96cec4c0.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x2a31930ab439ca9e1b62d1a2cd9032bdac7e1941.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0x17ec12b4623555e98b653e05fc5ca38d73e75afd",
+   "symbol": "USFF",
+   "name": "United States Federal Fund",
+   "decimals": 18,
+   "liquidityUsd": 110577244.4973,
+   "poolCreatedAt": "2026-12-11T14:45:26Z",
+   "controlPlane": {
+    "flags": [
+     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+     "no mint(address,uint256) selector in the bytecode of 0x17ec12b4\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    ],
+    "verdict": "owner is a contract (multisig/governance)",
+    "owner": "0x660eaaedebc968f8f3694354fa8ec0b4c5ba8d12",
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x17ec12b4623555e98b653e05fc5ca38d73e75afd.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   }
