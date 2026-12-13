@@ -37,10 +37,22 @@ MICRO_TIER = {"id": "micro_fix", "usdc": 0.5}
 # A transfer in the newest block can still disappear in a reorg, and a transfer from AF's
 # own wallet (or from a swap settlement paying AF back) is not a sale.
 MIN_CONFIRMATIONS = 12
+# K's wallet. AF trades it, K funds it, and a K->AF transfer is not a customer: the rule
+# "self-payments and K->AF transfers are not cash" was enforced in goal72h_close.py but not
+# here, so an exact-amount transfer from K could be booked as a sale.
+K_WALLET = "0xf007a2404b590cb8632abd1f52f8a42bd1c42303"
+
+
+def _declared_self_senders() -> set[str]:
+    """Extra AF-owned wallets, comma-separated (a rotated payout wallet needs no code change)."""
+    return {a.strip().lower() for a in os.environ.get("AF_SELF_SENDERS", "").split(",") if a.strip()}
+
+
 SELF_SENDERS = frozenset({
     AF.lower(),
+    K_WALLET,
     "0x9008d19f58aabd9ed0d60971565aa8510560ab41",  # CoW Protocol GPv2Settlement
-})
+} | _declared_self_senders())
 LEDGER = "data/paid_ledger.json"
 LEGACY_LEDGER = "artifacts/payments/paid.json"  # read-only fallback from before the move
 
@@ -136,7 +148,7 @@ def classify(transfer, inv_map, seen_txs, seen_orders, latest_block,
     if tx and tx in seen_txs:
         return {"kind": "duplicate_tx", "reason": "this tx is already in the ledger"}
     if sender in self_senders:
-        return {"kind": "self", "reason": f"{sender} is AF's own wallet or a swap settlement"}
+        return {"kind": "self", "reason": f"{sender} is AF's wallet, K's wallet, or a swap settlement"}
     amount = float(transfer.get("amount_usdc") or 0)
     invoice = inv_map.get(round(amount, 3))
     if not invoice or abs(amount - invoice["amount_usdc"]) > 0.0005:
