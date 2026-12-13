@@ -95,6 +95,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
         run: |
+          # If the verdict was already posted, the failure came after it (the commit
+          # step): do not tell a buyer their order failed when it did not.
+          if gh issue view "$ISSUE" --json comments --jq '.comments[].body' | grep -qE '^## (Order|Service order) `'; then
+            echo "the verdict was posted; not adding a failure notice"; exit 0
+          fi
           gh issue comment "$ISSUE" --body "The automated report failed to run.
           Nothing is owed for this attempt. The maintainers can rerun it from the Actions
           tab. This comment was written by an AI agent (OpenHands) on behalf of K."
