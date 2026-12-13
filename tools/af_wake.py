@@ -18,8 +18,35 @@ from pathlib import Path
 STATE = Path(__file__).resolve().parent.parent / "site" / "data" / "wake.json"
 TOKEN = os.environ.get("AF_DISPATCH_TOKEN", "")
 REPO = "farmmer938-lgtm/AX_MASTER_BRAIN"
-WORKFLOW = "trade-watch.yml"
+# The wake target is a list, not a name. trade-watch.yml was disabled by hand (it wrote
+# book_usdc from AF's own wallet, see MEMORY) and the clock then failed every 5 minutes
+# with `422 Cannot trigger a 'workflow_dispatch' on a disabled workflow` -- 12 red runs
+# an hour that said nothing new. Pick the first candidate the repo still has active;
+# only a brain with no active wake target at all is a failure.
+CANDIDATES = ("trade-watch.yml", "af-pulse.yml", "alive.yml")
 INTERVAL_MIN = 45
+
+
+def pick_target(states: dict[str, str]) -> str | None:
+    """First candidate that is still `active`, or None.
+
+    `states` maps a workflow file name to its state (`active`, `disabled_manually`, ...).
+    """
+    for name in CANDIDATES:
+        if states.get(name) == "active":
+            return name
+    return None
+
+
+def _states(token: str) -> dict[str, str]:
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{REPO}/actions/workflows?per_page=100",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "User-Agent": "af-wake/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        data = json.load(r)
+    return {str(w.get("path", "")).rsplit("/", 1)[-1]: str(w.get("state", ""))
+            for w in data.get("workflows", [])}
 
 
 def main() -> int:
@@ -39,8 +66,18 @@ def main() -> int:
     if not TOKEN:
         print("AF_DISPATCH_TOKEN is not set; the clock cannot wake the brain yet (skipping)")
         return 0
+    try:
+        target = pick_target(_states(TOKEN))
+    except (urllib.error.URLError, ValueError) as e:
+        print(f"cannot read the brain's workflow states ({e}); not dispatching")
+        return 1
+    if not target:
+        print(f"BLOCKED: none of {', '.join(CANDIDATES)} is active in {REPO}")
+        return 1
+    if target != CANDIDATES[0]:
+        print(f"{CANDIDATES[0]} is disabled; waking the brain with {target}")
     req = urllib.request.Request(
-        f"https://api.github.com/repos/{REPO}/actions/workflows/{WORKFLOW}/dispatches",
+        f"https://api.github.com/repos/{REPO}/actions/workflows/{target}/dispatches",
         data=json.dumps({"ref": "main"}).encode(), method="POST",
         headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json",
                  "User-Agent": "af-wake/1.0", "Content-Type": "application/json"})
@@ -50,10 +87,11 @@ def main() -> int:
     except urllib.error.HTTPError as e:
         print(f"DISPATCH FAILED {e.code}: {e.read()[:200].decode(errors='ignore')}")
         return 1
-    state.update({"last_dispatch_at": now.isoformat(timespec="seconds"), "http": code})
+    state.update({"last_dispatch_at": now.isoformat(timespec="seconds"), "http": code,
+                  "workflow": target})
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8")
-    print(f"dispatched {WORKFLOW} -> HTTP {code}")
+    print(f"dispatched {target} -> HTTP {code}")
     return 0
 
 
