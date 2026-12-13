@@ -39,7 +39,10 @@ NUMBER = re.compile(r"\d+")
 PRICES = ((5, 49.0), (15, 99.0))
 # The same two lengths sold in THB through the live Stripe links (card / PromptPay).
 PRICES_THB = ((5, 1800), (15, 3600))
-FIELD_LABELS = {"base usdc transaction hash": "tx", "ความยาวที่ต้องการ (นาที)": "minutes",
+FIELD_LABELS = {"base usdc transaction hash": "tx",
+                "base usdc transaction hash (ถ้าจ่ายด้วย usdc)": "tx",
+                "stripe session id (ถ้าจ่ายด้วยบัตร/promptpay)": "stripe_session",
+                "ความยาวที่ต้องการ (นาที)": "minutes",
                 "ชื่อเรื่อง": "title",
                 "สคริปต์ (ข้อความ) หรือลิงก์ไฟล์เสียงที่คุณมีสิทธิ์": "script"}
 
@@ -117,7 +120,7 @@ def build_order(issue: int, body: str, labels=(), now=None) -> dict:
         return {**order, "status": "needs_quote",
                 "reason": f"{minutes} minutes is past the {PRICES[-1][0]}-minute list; "
                           f"AF quotes it by hand instead of charging the wrong price"}
-    sid = STRIPE_SESSION.search(body or "")
+    sid = STRIPE_SESSION.search(body or "") or STRIPE_SESSION.search(f.get("stripe_session") or "")
     if sid and not order["tx"]:
         st = stripe_session_state(sid.group(0))
         order.update({"stripe_session": sid.group(0), "price_thb": price_thb_for(minutes),

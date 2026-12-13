@@ -55,6 +55,25 @@ if os.environ.get("STRIP_AF_API_KEY") or os.environ.get("STRIPE_SECRET_KEY"):
 else:
     print("skip the live read (no key in this shell)")
 
+# The real buyer path: the issue form now has an optional tx box and a
+# "Stripe session id" box, so the body arrives with both headings and only the
+# session filled in.
+FORM_BODY = ("### Base USDC transaction hash (ถ้าจ่ายด้วย USDC)\n\n_No response_\n\n"
+             "### Stripe session id (ถ้าจ่ายด้วยบัตร/PromptPay)\n" + SESSION + "\n\n"
+             "### ความยาวที่ต้องการ (นาที)\n5\n")
+open(body_file, "w", encoding="utf-8").write(FORM_BODY)
+out = run(dict(os.environ))
+check("a form body with only the session id is not answered 'unverified'",
+      "unverified" not in out, out.strip()[-160:])
+check("...and reaches Stripe when a key is present", "stripe_" in out, out.strip()[-160:])
+
+import json as _json
+tpl = _json.load(open(os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", "service-order.json")))
+fields = {b["id"]: b for b in tpl["body"]}
+check("the order form accepts a card buyer (tx not required)",
+      fields["tx"]["validations"].get("required") is False)
+check("the order form has a Stripe session field", "stripe_session" in fields)
+
 spec = importlib.util.spec_from_file_location("so", TOOL)
 so = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(so)
