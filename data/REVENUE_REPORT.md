@@ -1,11 +1,12 @@
 # AF revenue report
 
-generated 2026-12-13T13:20:12.243224+00:00
+generated 2026-12-13T13:55:31.675127+00:00
 
 | number | value |
 |---|---|
 | cash received (third-party orders) | **0 USDC** |
 | payments counted | 0 |
+| card orders paid | 0 (0 THB) |
 | service costs | 0 USD |
 | net | 0 USDC |
 | opportunities AF can take today | **0** |
@@ -27,7 +28,7 @@ generated 2026-12-13T13:20:12.243224+00:00
 
 ## Monitor
 
-- paid host manifest: 98.41h old — **STALE** (https://work-1-rdkjqqdecykzdapu.prod-runtime.all-hands.dev)
+- paid host manifest: 99.0h old — **STALE** (https://work-1-rdkjqqdecykzdapu.prod-runtime.all-hands.dev)
 - public watch healthy: True (fail 0, warn 2)
 - workflow runs seen: 20, failed: 0
 

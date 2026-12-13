@@ -93,6 +93,27 @@ def monitor(now=None):
     }
 
 
+# Card sales do not touch the chain, so nothing above could see one: a paid Stripe
+# order was written to site/api/service_orders/<issue>.json and then never read by
+# any report. Count only rows whose session was verified paid, and only THB ones, so
+# a USDC order in the other directory is not counted twice.
+CARD_DIRS = ("site/api/service_orders", "site/api/orders")
+
+
+def card_orders(dirs=None) -> dict:
+    rows = []
+    for d in dirs or CARD_DIRS:
+        for p in sorted(Path(d).glob("*.json")):
+            try:
+                o = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            thb = float(o.get("amount_thb") or 0)
+            if o.get("paid") and thb > 0:
+                rows.append({"issue": o.get("issue"), "thb": thb, "file": str(p)})
+    return {"count": len(rows), "thb": round(sum(r["thb"] for r in rows), 2), "rows": rows}
+
+
 def build_report(now=None):
     now = now or datetime.now(timezone.utc)
     opp = load(OPP)
@@ -104,6 +125,7 @@ def build_report(now=None):
     for i in items:
         by_verdict.setdefault(i.get("verdict"), []).append(i)
     cash, cash_rows = cash_from_paid_index(paid)
+    card = card_orders()
     costs = round(sum(float(c.get("usd") or 0) for c in SERVICE_COSTS_USD), 6)
     needs_owner = by_verdict.get("needs_owner", [])
     return {
@@ -112,6 +134,8 @@ def build_report(now=None):
         "headline": {
             "cash_received_usdc": cash,
             "cash_payments": cash_rows,
+            "card_paid_orders": card["count"],
+            "card_paid_thb": card["thb"],
             "net_after_costs_usdc": round(cash - costs, 6),
             "act_now_opportunities": len(by_verdict.get("act_now", [])),
             "needs_owner": len(needs_owner),
@@ -136,6 +160,7 @@ def build_report(now=None):
             "count": len(pending_from_ledger(ledger)),
             "note": "matched but fewer than 12 confirmations; not counted as cash",
         },
+        "card": card,
         "costs": {"usd": costs, "lines": SERVICE_COSTS_USD,
                   "note": "free tiers only; a paid service would appear here as a negative"},
         "needs_you": [{"id": i.get("id"), "title": i.get("title"), "reasons": i.get("reasons")}
@@ -164,6 +189,7 @@ def render_md(r):
         "|---|---|",
         f"| cash received (third-party orders) | **{h['cash_received_usdc']} USDC** |",
         f"| payments counted | {h['cash_payments']} |",
+        f"| card orders paid | {h['card_paid_orders']} ({h['card_paid_thb']:.0f} THB) |",
         f"| service costs | {r['costs']['usd']} USD |",
         f"| net | {h['net_after_costs_usdc']} USDC |",
         f"| opportunities AF can take today | **{h['act_now_opportunities']}** |",
