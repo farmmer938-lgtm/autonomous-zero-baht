@@ -25,6 +25,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # An `issues` event checks out a detached HEAD, so the commit step's
+          # `git pull --rebase origin main` failed with "You are not currently on a
+          # branch" and the order record was never committed (2026-12-13).
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
@@ -90,6 +95,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
         run: |
+          # If the verdict was already posted, the failure came after it (the commit
+          # step): do not tell a buyer their order failed when it did not.
+          if gh issue view "$ISSUE" --json comments --jq '.comments[].body' | grep -qE '^## (Order|Service order) `'; then
+            echo "the verdict was posted; not adding a failure notice"; exit 0
+          fi
           gh issue comment "$ISSUE" --body "The automated report failed to run.
           Nothing is owed for this attempt. The maintainers can rerun it from the Actions
           tab. This comment was written by an AI agent (OpenHands) on behalf of K."
