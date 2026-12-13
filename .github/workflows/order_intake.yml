@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deliver:
-    if: contains(github.event.issue.labels.*.name, 'audit-request') || contains(github.event.issue.labels.*.name, 'paid-order')
+    if: contains(github.event.issue.labels.*.name, 'audit-request') || contains(github.event.issue.labels.*.name, 'paid-order') || contains(github.event.issue.labels.*.name, 'service-order')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -42,8 +42,9 @@ jobs:
           LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
         run: |
           case ",$LABELS," in
-            *,paid-order,*) TOOL=tools/af_paid_order.py ;;
-            *)              TOOL=tools/af_audit_order.py ;;
+            *,paid-order,*)    TOOL=tools/af_paid_order.py ;;
+            *,service-order,*) TOOL=tools/af_service_order.py ;;
+            *)                 TOOL=tools/af_audit_order.py ;;
           esac
           echo "responder: $TOOL"
           python "$TOOL" --issue "$ISSUE" --labels "$LABELS" \
@@ -67,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/api/orders site/reviews data/paid_ledger.json
+          git add site/api/orders site/api/service_orders site/reviews data/paid_ledger.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: audit order ${{ github.event.issue.number }}"
             # Two events can fire for one issue, so a push can lose the race. Retry rather
