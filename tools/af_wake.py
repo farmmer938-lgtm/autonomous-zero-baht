@@ -38,6 +38,24 @@ def pick_target(states: dict[str, str]) -> str | None:
     return None
 
 
+def pulse_age_min(token: str) -> float | None:
+    """How long ago the brain last woke, from the pulse the brain publishes.
+
+    The dispatch timestamp only says when AF *asked*; a dispatch into a repo whose Actions
+    minutes are exhausted ends with zero steps and wakes nothing. The pulse is the evidence.
+    """
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{REPO}/contents/AF_PULSE.json",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.raw",
+                 "User-Agent": "af-wake/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            at = json.loads(r.read().decode()).get("at")
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(at)).total_seconds() / 60
+    except Exception:
+        return None
+
+
 def _states(token: str) -> dict[str, str]:
     req = urllib.request.Request(
         f"https://api.github.com/repos/{REPO}/actions/workflows?per_page=100",
@@ -66,6 +84,12 @@ def main() -> int:
     if not TOKEN:
         print("AF_DISPATCH_TOKEN is not set; the clock cannot wake the brain yet (skipping)")
         return 0
+    age = pulse_age_min(TOKEN)
+    if age is not None and age < INTERVAL_MIN:
+        print(f"brain awake (pulse {age:.0f} min old); no dispatch needed")
+        return 0
+    if age is None:
+        print("cannot read the pulse; dispatching on the timer instead")
     try:
         target = pick_target(_states(TOKEN))
     except (urllib.error.URLError, ValueError) as e:
