@@ -45,6 +45,10 @@ jobs:
         env:
           ISSUE: ${{ github.event.issue.number }}
           LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          # A card order can only be confirmed if the runner can read the session. With
+          # no secret the tool records `stripe_pending_verify` and says so, so an absent
+          # secret degrades honestly instead of failing the step.
+          STRIP_AF_API_KEY: ${{ secrets.STRIP_AF_API_KEY }}
         run: |
           case ",$LABELS," in
             *,paid-order,*)    TOOL=tools/af_paid_order.py ;;

@@ -93,6 +93,35 @@ def price_for(minutes: int) -> float | None:
     return None
 
 
+def already_used(tx: str | None, sid: str | None, issue: int,
+                 orders_dir: Path | None = None) -> dict | None:
+    """The order that already claimed this payment, if any.
+
+    One payment buys one order. Nothing stopped the same tx hash (or Stripe session)
+    from being posted in a second issue, where it would be accepted again and counted
+    as a second sale -- the revenue record would grow without a second payment.
+    """
+    def matches(o: dict) -> bool:
+        if tx and (o.get("tx") or "").lower() == tx.lower():
+            return True
+        return bool(sid) and o.get("stripe_session") == sid
+
+    for path in sorted((orders_dir or ORDERS).glob("*.json")):
+        try:
+            o = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if int(o.get("issue", -1)) != int(issue) and o.get("paid") and matches(o):
+            return o
+    try:
+        for p in ss.load_paid().get("payments", []):
+            if tx and (p.get("txHash") or "").lower() == tx.lower():
+                return {"issue": p.get("issue"), "tx": p.get("txHash")}
+    except Exception:
+        pass
+    return None
+
+
 def build_order(issue: int, body: str, labels=(), now=None) -> dict:
     now = now or datetime.now(timezone.utc)
     f = parse_issue(body)
@@ -121,6 +150,10 @@ def build_order(issue: int, body: str, labels=(), now=None) -> dict:
                 "reason": f"{minutes} minutes is past the {PRICES[-1][0]}-minute list; "
                           f"AF quotes it by hand instead of charging the wrong price"}
     sid = STRIPE_SESSION.search(body or "") or STRIPE_SESSION.search(f.get("stripe_session") or "")
+    dup = already_used(order["tx"], sid.group(0) if sid else None, issue)
+    if dup:
+        return {**order, "status": "already_used",
+                "reason": f"this payment was already claimed by order #{dup.get('issue')}"}
     if sid and not order["tx"]:
         st = stripe_session_state(sid.group(0))
         order.update({"stripe_session": sid.group(0), "price_thb": price_thb_for(minutes),
