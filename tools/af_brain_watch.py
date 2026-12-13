@@ -93,7 +93,9 @@ def main() -> int:
                                 "alerted_at": now.isoformat(timespec="seconds") if should else last_alert}) + "\n",
                     encoding="utf-8")
     print(f"BRAIN STALE {age_h:.1f}h{' (alerted)' if should else ''}")
-    return 0
+    # A dead-man that detects silence and exits 0 is a dead-man that reports nothing: the
+    # clock stayed green for 4 hours of a silent brain on 2026-12-13. Detection goes red.
+    return 1
 
 
 if __name__ == "__main__":
