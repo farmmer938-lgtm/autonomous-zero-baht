@@ -34,7 +34,6 @@ CASHIER_FALLBACK = "https://work-1-mbagwhmoyaqtbyvu.prod-runtime.all-hands.dev/o
 
 SURFACES = {
     "storefront": ("https://app.do.ink/stores/navintas", "critical"),
-    "catalog": ("https://farmmer938-lgtm.github.io/aeris-store/af-studio-m938-2/", "critical"),
     "research_site": ("https://farmmer938-lgtm.github.io/autonomous-zero-baht/", "critical"),
     # AF's x402 cashier runs inside the OpenHands sandbox, so its public host embeds the
     # container RUNTIME_ID and changes on every restart. The live URL is resolved at run
@@ -321,10 +320,16 @@ def render_dashboard(report):
         note = "" if tier == "critical" else " <span style=\"color:#888;font-size:12px\">(informational)</span>"
         if e.get("note"):
             extra += " &middot; <span style=\"color:#777;font-size:12px\">{}</span>".format(_esc(e["note"]))
+        # A dead host is not a door: link it only while it answers, otherwise print
+        # the address. The page once sent readers to a pod host from a past session.
+        if ok:
+            cell = f'<a href="{_safe_url(e.get("url"))}" rel="noopener nofollow">open</a>'
+        else:
+            cell = f'<span style="color:#999;font-size:12px">{_esc(e.get("url"))}</span>'
         return (f"<tr><td>{label}{note}</td>"
                 f"<td><span style=\"color:{color};font-weight:700\">{badge}</span>"
                 f" &middot; HTTP {_esc(e.get('http'))}{extra}</td>"
-                f"<td><a href=\"{_safe_url(e.get('url'))}\" rel=\"noopener nofollow\">open</a></td></tr>")
+                f"<td>{cell}</td></tr>")
 
     tasks = s.get("opentask", {}).get("funded_titles", []) or []
     items = "".join(f"<li>{_esc(t)}</li>" for t in tasks[:15]) or "<li>(none)</li>"
@@ -375,7 +380,6 @@ def render_dashboard(report):
 <div class="head">{head_text}</div>
 <table><tr><th>Surface</th><th>State</th><th></th></tr>
 {row('storefront', 'Do.ink storefront')}
-{row('catalog', 'Public catalog')}
 {row('research_site', 'Research site')}
 {row('cashier', 'x402 cashier (AF DataBridge)')}
 {row('opentask', 'OpenTask (funded work)')}
