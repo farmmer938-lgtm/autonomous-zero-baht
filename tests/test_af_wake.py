@@ -27,3 +27,11 @@ def test_the_state_map_is_keyed_by_file_name():
     api = {"workflows": [{"path": ".github/workflows/af-pulse.yml", "state": "active"}]}
     states = {str(x["path"]).rsplit("/", 1)[-1]: x["state"] for x in api["workflows"]}
     assert states == {"af-pulse.yml": "active"}
+
+
+def test_pulse_age_is_none_when_unreadable(monkeypatch):
+    import urllib.request as u
+    def boom(*a, **k):
+        raise u.URLError("no")
+    monkeypatch.setattr(u, "urlopen", boom)
+    assert w.pulse_age_min("tok") is None
