@@ -115,6 +115,15 @@ def _get(url, token, method="GET", raw=False):
         return None, None
 
 
+def commit_age_minutes(iso):
+    if not iso:
+        return 1e9
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(iso.replace("Z", "+00:00"))).total_seconds() / 60
+    except ValueError:
+        return 1e9
+
+
 def pages_building(repo, token, head_sha):
     """Is a Pages run for this commit queued, running, or finished in the last 15 minutes?"""
     if not head_sha:
@@ -139,11 +148,16 @@ def collect(repo, token, site_url, site_dir=SITE):
 
     _, head = _get(f"https://api.github.com/repos/{repo}/commits/main", token)
     head_sha = (head or {}).get("sha", "")
+    head_at = ((head or {}).get("commit") or {}).get("committer", {}).get("date", "")
 
     _, deployments = _get(
         f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1", token)
     deployed_sha = (deployments or [{}])[0].get("sha", "") if isinstance(deployments, list) else ""
-    level, detail = deploy_verdict(deployed_sha, head_sha, in_flight=pages_building(repo, token, head_sha))
+    # A push that is seconds old has no Pages run yet, and looking for one would say
+    # "not in flight" while the deploy is merely not queued. Young commit = in flight.
+    level, detail = deploy_verdict(
+        deployed_sha, head_sha,
+        in_flight=pages_building(repo, token, head_sha) or commit_age_minutes(head_at) < 10)
     findings.append({"check": "deployment", "level": level, "detail": detail})
 
     _, artifacts = _get(f"https://api.github.com/repos/{repo}/actions/artifacts?per_page=100", token)
