@@ -17,6 +17,9 @@ import urllib.request
 
 PAGES = ("site/index.html", "site/store.html", "site/service-4k.html",
          "site/thanks-4k.html", "site/audit/index.html")
+# Hosts that answer a browser and refuse a datacenter IP (measured 2026-12-13: basescan
+# 403 on the runner, 200 from the sandbox). Reported as SKIP and never as a pass.
+BOT_HOSTILE = ("basescan.org", "etherscan.io")
 HREF = re.compile(r'href="(https?://[^"]+)"')
 
 
@@ -44,6 +47,9 @@ def main(argv) -> int:
         for url in sorted(set(HREF.findall(text))):
             if url not in seen:
                 seen[url] = status(url)
+            if any(h in url for h in BOT_HOSTILE) and seen[url] in (403, 429):
+                print(f"SKIP  {url}  ({page}) — bot-hostile host, check by hand")
+                continue
             print(f"{str(seen[url]):>4}  {url}  ({page})")
             if seen[url] != 200:
                 dead.append((page, url))
