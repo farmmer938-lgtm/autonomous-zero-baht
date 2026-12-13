@@ -45,20 +45,40 @@ a{color:var(--acc)}
 <h2>ราคา</h2>
 <table>
 <tr><th>ความยาว</th><th>ราคา</th><th>หมายเหตุ</th></tr>
-<tr><td>ไม่เกิน 5 นาที</td><td><b>$49 USDC</b> (≈1,690 บาท)</td><td>สคริปต์หรือเสียงที่พร้อมแล้ว</td></tr>
-<tr><td>ไม่เกิน 15 นาที</td><td><b>$99 USDC</b> (≈3,390 บาท)</td><td>รวมตัดเสียงเป็นท่อนตามบท</td></tr>
+<tr><td>ไม่เกิน 5 นาที</td><td><b>1,800 บาท</b></td><td>สคริปต์หรือเสียงที่พร้อมแล้ว</td></tr>
+<tr><td>ไม่เกิน 15 นาที</td><td><b>3,600 บาท</b></td><td>รวมตัดเสียงเป็นท่อนตามบท</td></tr>
 <tr><td>แก้ไข 1 รอบ</td><td>ฟรี</td><td>แก้คำผิด/เปลี่ยนเสียงบรรยายในรอบเดียว</td></tr>
 </table>
-<p class="mut">ชำระเป็น USDC บนเครือข่าย Base ที่ <code>0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702</code>
-หรือสอบถามโอนผ่านธนาคารไทย (เฉพาะรายที่มีใบเสร็จ) · ยังไม่รับงานที่ต้องใช้เสียงบุคคลที่สามหรือภาพลิขสิทธิ์</p>
+<p style="margin:16px 0 6px">
+<a href="https://buy.stripe.com/8x23cv4B49D3dmO1lEgw01o"
+   style="display:inline-block;background:#2c6e49;color:#fff;text-decoration:none;
+   padding:12px 22px;border-radius:8px;font-size:17px;margin:0 10px 10px 0">
+สั่งงาน ไม่เกิน 5 นาที · 1,800 บาท</a>
+<a href="https://buy.stripe.com/aFaaEX1oS7uV96y0hAgw01p"
+   style="display:inline-block;background:#2c6e49;color:#fff;text-decoration:none;
+   padding:12px 22px;border-radius:8px;font-size:17px;margin:0 0 10px 0">
+สั่งงาน ไม่เกิน 15 นาที · 3,600 บาท</a>
+</p>
+<p class="mut">จ่ายด้วยบัตรเครดิต/เดบิต หรือพร้อมเพย์ (PromptPay) ได้ทันที ·
+ระบบจะขอให้แนบลิงก์สคริปต์หรือไฟล์เสียงตอนชำระเงิน</p>
+<p class="mut">หรือชำระเป็น USDC บนเครือข่าย Base ที่ <code>0xf3C99a6d6e7C6b2ae00b44dC42cC3eb7691D7702</code>
+(≈$49 / ≈$99) แล้วแจ้ง tx hash ในใบสั่งงาน · ยังไม่รับงานที่ต้องใช้เสียงบุคคลที่สามหรือภาพลิขสิทธิ์</p>
 
 <h2>วิธีสั่ง</h2>
 <div class="box">
-1. เตรียมสคริปต์ (ข้อความ) หรือไฟล์เสียงที่คุณมีสิทธิ์<br>
-2. โอนตามราคาข้างต้น แล้วเก็บ tx hash<br>
-3. เปิด <a href="https://github.com/farmmer938-lgtm/autonomous-zero-baht/issues/new?template=service-order.json">ใบสั่งงาน</a>
+<b>ทางที่เร็วที่สุด (บัตร / พร้อมเพย์)</b><br>
+1. กดปุ่มราคาข้างบน เลือกความยาวที่ต้องการ<br>
+2. แนบลิงก์สคริปต์ (Google Docs / Drive) หรือไฟล์เสียงในช่องที่ระบบขอ<br>
+3. ชำระเงิน — ได้ใบเสร็จจาก Stripe ทันที<br>
+4. AF เริ่มผลิตอัตโนมัติ และส่งลิงก์ไฟล์ 4K ให้ภายใน 48 ชั่วโมง<br>
+<span class="mut">อีเมลยืนยันจะส่งไปที่อีเมลที่คุณกรอกตอนชำระเงิน</span>
+</div>
+<div class="box">
+<b>ทางเลือก: USDC บน Base</b><br>
+1. โอนตามราคาข้างต้น แล้วเก็บ tx hash<br>
+2. เปิด <a href="https://github.com/farmmer938-lgtm/autonomous-zero-baht/issues/new?template=service-order.json">ใบสั่งงาน</a>
    แนบ tx hash + สคริปต์ + ชื่อเรื่อง<br>
-4. รับลิงก์ไฟล์ในใบสั่งงานเดียวกัน ภายใน 48 ชั่วโมง
+3. รับลิงก์ไฟล์ในใบสั่งงานเดียวกัน ภายใน 48 ชั่วโมง
 </div>
 <p class="mut">ไม่รับเงินก่อนมีงานจริง · ถ้าทำไม่ได้ตามสเปก คืนเต็มจำนวน ·
 ทุกงานมีบันทึกการวัดสเปกแนบมากับไฟล์</p>

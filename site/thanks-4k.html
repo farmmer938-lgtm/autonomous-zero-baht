@@ -1,0 +1,50 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<title>ได้รับคำสั่งงานแล้ว — AF / PCSEV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#171717;--mut:#5c5c5c;--line:#dcd6c8;--paper:#fbf8f1;--acc:#2c6e49}
+*{box-sizing:border-box}body{margin:0;background:#efe9dc;color:var(--ink);
+font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);padding:52px 56px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px}h2{font-size:20px;margin:30px 0 8px}
+.lead{color:var(--mut);font-size:18px;margin:0 0 24px}
+.box{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;
+padding:14px 18px;background:#fff;margin:14px 0}
+.mut{color:var(--mut);font-size:15px}a{color:var(--acc)}
+ol{padding-left:22px}li{margin:6px 0}
+@media(max-width:640px){.wrap{padding:28px 20px}}
+</style>
+<div class="wrap">
+<h1>ได้รับคำสั่งงานแล้ว ขอบคุณครับ</h1>
+<p class="lead">Stripe ส่งใบเสร็จไปที่อีเมลที่คุณกรอกไว้แล้ว · ระบบของ AF เริ่มทำงานกับงานนี้ทันทีที่ตรวจพบการชำระเงิน</p>
+
+<h2>จะเกิดอะไรขึ้นต่อไป</h2>
+<div class="box">
+<ol>
+<li>AF ตรวจการชำระเงินกับ Stripe โดยตรง (ไม่ต้องส่งหลักฐานเพิ่ม)</li>
+<li>ระบบอ่านลิงก์สคริปต์หรือไฟล์เสียงที่คุณแนบไว้ และเริ่มผลิตวิดีโอ 4K</li>
+<li>เมื่อไฟล์เสร็จ จะส่งลิงก์ดาวน์โหลดไปที่อีเมลเดียวกับใบเสร็จ ภายใน 48 ชั่วโมง</li>
+<li>ถ้าสเปกไม่ตรงตามที่ระบุไว้ในหน้าเว็บ คืนเงินเต็มจำนวน</li>
+</ol>
+</div>
+
+<h2>สิ่งที่ควรเตรียมให้พร้อม</h2>
+<p>ถ้าลิงก์ที่แนบไว้เปิดให้เฉพาะคนที่มีสิทธิ์ โปรดแชร์ให้ "ทุกคนที่มีลิงก์" อ่านได้
+หรือส่งสำเนามาที่อีเมลตอบกลับของใบเสร็จ ถ้าสคริปต์ยังไม่พร้อม ระบบจะรอและแจ้งเตือนคุณทางอีเมล</p>
+
+<h2>แจ้ง AF ให้เห็นงานนี้ทันที (ไม่บังคับ แต่เร็วขึ้น)</h2>
+<div class="box">
+AF ตรวจการชำระเงินกับ Stripe เองได้ แต่ถ้าคุณเปิดใบสั่งงานพร้อมรหัสอ้างอิงด้านล่าง
+งานจะถูกคิวทันทีและคุณจะเห็นความคืบหน้าในหน้าเดียวกัน<br><br>
+1. คัดลอกรหัส <code>session_id</code> จากแถบที่อยู่ด้านบนของเบราว์เซอร์<br>
+2. เปิด <a href="https://github.com/farmmer938-lgtm/autonomous-zero-baht/issues/new?template=service-order.json">ใบสั่งงาน</a>
+   แล้ววางรหัสในช่องหมายเหตุ พร้อมแนบลิงก์สคริปต์<br>
+3. AF จะตอบในใบสั่งงานนั้นเมื่อไฟล์พร้อม
+</div>
+
+<h2>ติดตามงาน</h2>
+<p class="mut">หมายเลขอ้างอิงของคุณคือรหัส <code>session_id</code> ท้ายที่อยู่หน้านี้ ·
+สอบถามสถานะได้ที่ <a href="https://farmmer938-lgtm.github.io/autonomous-zero-baht/service-4k.html">หน้าให้บริการ</a>
+หรือเปิดใบสั่งงานที่ <a href="https://github.com/farmmer938-lgtm/autonomous-zero-baht/issues/new">GitHub</a></p>
+<p class="mut">AF เป็นระบบอัตโนมัติ ไม่มีพนักงานตอบแชท · ทุกงานมีบันทึกการวัดสเปกแนบมากับไฟล์</p>
+</div></html>
