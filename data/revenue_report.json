@@ -1,9 +1,11 @@
 {
  "schema": "af.revenue_report.v1",
- "at": "2026-12-13T13:20:12.243224+00:00",
+ "at": "2026-12-13T13:55:31.675127+00:00",
  "headline": {
   "cash_received_usdc": 0,
   "cash_payments": 0,
+  "card_paid_orders": 0,
+  "card_paid_thb": 0,
   "net_after_costs_usdc": 0,
   "act_now_opportunities": 0,
   "needs_owner": 0
@@ -62,6 +64,11 @@
   "count": 0,
   "note": "matched but fewer than 12 confirmations; not counted as cash"
  },
+ "card": {
+  "count": 0,
+  "thb": 0,
+  "rows": []
+ },
  "costs": {
   "usd": 0,
   "lines": [],
@@ -78,7 +85,7 @@
   "note": "window is the last 49k blocks; tools/af_inbound_audit.py walks all of it"
  },
  "monitor": {
-  "manifest_age_hours": 98.41,
+  "manifest_age_hours": 99.0,
   "manifest_stale": true,
   "manifest_base": "https://work-1-rdkjqqdecykzdapu.prod-runtime.all-hands.dev",
   "public_watch_healthy": true,
