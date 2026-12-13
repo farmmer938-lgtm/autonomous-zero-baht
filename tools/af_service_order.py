@@ -18,8 +18,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,10 +32,13 @@ import af_selfserve as ss  # noqa: E402
 ORDERS = Path("site/api/service_orders")
 SECTION = re.compile(r"^###\s+(.+?)\s*\n+(.*?)(?=^###\s|\Z)", re.S | re.M)
 TX = re.compile(r"0x[0-9a-fA-F]{64}")
+STRIPE_SESSION = re.compile(r"\bcs_(?:live|test)_[A-Za-z0-9]{20,}")
 NUMBER = re.compile(r"\d+")
 
 # price by the length the buyer asks for; anything longer is quoted by hand
 PRICES = ((5, 49.0), (15, 99.0))
+# The same two lengths sold in THB through the live Stripe links (card / PromptPay).
+PRICES_THB = ((5, 1800), (15, 3600))
 FIELD_LABELS = {"base usdc transaction hash": "tx", "ความยาวที่ต้องการ (นาที)": "minutes",
                 "ชื่อเรื่อง": "title",
                 "สคริปต์ (ข้อความ) หรือลิงก์ไฟล์เสียงที่คุณมีสิทธิ์": "script"}
@@ -48,6 +53,34 @@ def parse_issue(body: str) -> dict:
         if key and value.strip():
             fields[key] = value.strip()
     return fields
+
+
+def price_thb_for(minutes: int) -> int | None:
+    for limit, price in PRICES_THB:
+        if minutes <= limit:
+            return price
+    return None
+
+
+def stripe_session_state(sid: str) -> dict:
+    """Read a checkout session from Stripe when a key is in this shell.
+
+    GitHub Actions has no key (the token cannot add repo secrets), so there the
+    answer is "cannot verify here" — never a false accept.
+    """
+    key = os.environ.get("STRIP_AF_API_KEY") or os.environ.get("STRIPE_SECRET_KEY")
+    if not key:
+        return {"state": "no_key"}
+    req = urllib.request.Request("https://api.stripe.com/v1/checkout/sessions/" + sid,
+                                 headers={"Authorization": "Bearer " + key})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read().decode())
+    except Exception as e:
+        return {"state": "unreadable", "error": f"{type(e).__name__}: {e}"}
+    return {"state": "ok", "paid": d.get("payment_status") == "paid",
+            "amount": d.get("amount_total", 0) / 100, "currency": d.get("currency"),
+            "status": d.get("status")}
 
 
 def price_for(minutes: int) -> float | None:
@@ -84,6 +117,26 @@ def build_order(issue: int, body: str, labels=(), now=None) -> dict:
         return {**order, "status": "needs_quote",
                 "reason": f"{minutes} minutes is past the {PRICES[-1][0]}-minute list; "
                           f"AF quotes it by hand instead of charging the wrong price"}
+    sid = STRIPE_SESSION.search(body or "")
+    if sid and not order["tx"]:
+        st = stripe_session_state(sid.group(0))
+        order.update({"stripe_session": sid.group(0), "price_thb": price_thb_for(minutes),
+                      "stripe": st})
+        if st["state"] == "no_key":
+            return {**order, "status": "stripe_pending_verify",
+                    "reason": "a Stripe session was named; this runner has no key to check it"}
+        if st["state"] != "ok":
+            return {**order, "status": "stripe_unreadable", "reason": st.get("error")}
+        if not st["paid"]:
+            return {**order, "status": "stripe_unpaid",
+                    "reason": f"Stripe says this session is {st.get('status')}, not paid"}
+        if order["price_thb"] and st["amount"] + 1e-9 < order["price_thb"]:
+            return {**order, "status": "underpaid_thb",
+                    "reason": f"{st['amount']:.0f} THB arrived, the {minutes}-minute order "
+                              f"is {order['price_thb']} THB"}
+        order.update({"paid": True, "amount_thb": st["amount"],
+                      "payment": {"rail": "stripe", "session": sid.group(0)}})
+        return {**order, "status": "accepted"}
     if not order["tx"]:
         return {**order, "status": "unverified", "reason": "no 0x transaction hash in the issue"}
     pay = po.verify(order["tx"])
@@ -101,10 +154,23 @@ def build_order(issue: int, body: str, labels=(), now=None) -> dict:
 
 
 def render_comment(o: dict) -> str:
-    head = f"## Service order `{o.get('tx') or 'no tx'}`"
+    ref = (o.get("tx") or o.get("stripe_session")
+           or (o.get("payment") or {}).get("session") or "no reference")
+    head = f"## Service order `{ref}`"
     out = [head, ""]
     st = o["status"]
-    if st == "accepted":
+    if st == "accepted" and (o.get("payment") or {}).get("rail") == "stripe":
+        out += [
+            f"ได้รับชำระ {o.get('amount_thb', 0):.0f} บาทแล้ว (ยืนยันจาก Stripe โดยตรง)",
+            "",
+            f"- ความยาว: {o['minutes']} นาที → ราคา {o.get('price_thb')} บาท",
+            f"- เรื่อง: {o.get('title') or '(ไม่ได้ระบุ)'}",
+            f"- สคริปต์/เสียง: {o.get('script') or '(แนบไว้ตอนชำระเงิน)'}",
+            "",
+            "ขั้นต่อไป: AF อ่านสคริปต์จากลิงก์ที่แนบตอนชำระเงิน แล้วส่งไฟล์ MP4 4K "
+            "ผ่านอีเมลใบเสร็จและในใบนี้ภายใน 48 ชั่วโมง",
+        ]
+    elif st == "accepted":
         out += [
             f"ได้รับชำระ {o['amount_usdc']:.2f} USDC แล้ว (ยืนยันจากเชน Base, "
             f"{o.get('payment', {}).get('confirmations', 0)} confirmations)",
@@ -122,6 +188,24 @@ def render_comment(o: dict) -> str:
                 f"จึงยังขาด {o['price_usdc'] - o['amount_usdc']:.2f} USDC",
                 "", f"โอนส่วนที่เหลือไปที่ `{ss.AF}` บน Base แล้วตอบกลับในใบนี้ "
                 "AF จะตรวจและเริ่มงานให้ทันที"]
+    elif st == "stripe_pending_verify":
+        out += [f"ได้รับหมายเลขคำสั่งซื้อ Stripe `{o.get('stripe_session')}` แล้ว",
+                "",
+                "ระบบจะตรวจการชำระเงินกับ Stripe โดยตรง (ไม่ต้องส่งหลักฐานเพิ่ม) "
+                "และเริ่มผลิตเมื่อยืนยันแล้ว — ถ้าคุณเห็นใบเสร็จในอีเมลแล้ว งานนี้อยู่ในคิว",
+                f"ราคาที่ควรจ่าย: {o.get('price_thb') or '?'} บาท "
+                f"({o['minutes']} นาที)"]
+    elif st == "stripe_unpaid":
+        out += [f"Stripe ยังไม่เห็นการชำระเงินของ `{o.get('stripe_session')}` "
+                f"(สถานะ: {o.get('stripe', {}).get('status')})",
+                "", "ถ้าจ่ายแล้วแต่ยังไม่ขึ้น กรุณารอสักครู่แล้วตอบกลับในใบนี้"]
+    elif st == "stripe_unreadable":
+        out += ["ตรวจสอบกับ Stripe ไม่ได้จากรอบนี้ — ระบบจะลองใหม่ "
+                f"({o.get('reason')})"]
+    elif st == "underpaid_thb":
+        out += [f"ยอดที่ได้รับ: {o.get('stripe', {}).get('amount', 0):.0f} บาท",
+                "", f"ราคาของคลิป {o['minutes']} นาที คือ {o.get('price_thb')} บาท "
+                f"จึงยังขาด {o.get('price_thb', 0) - o.get('stripe', {}).get('amount', 0):.0f} บาท"]
     elif st == "needs_length":
         out += ["ยังไม่ทราบความยาวคลิป — ตอบกลับในใบนี้ด้วยจำนวนนาที "
                 "(ไม่เกิน 5 นาที = 49 USDC, ไม่เกิน 15 นาที = 99 USDC)"]
