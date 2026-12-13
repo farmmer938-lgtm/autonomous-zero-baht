@@ -23,3 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python tools/af_pages_health.py
+      # A page that is up can still sell through a dead link: the front page pointed
+      # at an aeris-store catalogue that 404s until 2026-12-13. Non-200 fails the job.
+      - name: Every link on the selling pages resolves
+        run: python tools/af_link_check.py
