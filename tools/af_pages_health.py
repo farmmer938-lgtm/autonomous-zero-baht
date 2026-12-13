@@ -18,6 +18,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 SITE = Path("site")
@@ -36,13 +37,20 @@ def artifact_verdict(total_bytes):
     return "ok", f"{total_bytes / 1048576:.0f} MB of 500 MB used"
 
 
-def deploy_verdict(deployed_sha, head_sha):
-    """A failed deploy leaves the previous site serving, so the site lags `main`."""
+def deploy_verdict(deployed_sha, head_sha, in_flight=False):
+    """A failed deploy leaves the previous site serving, so the site lags `main`.
+
+    A deploy that is still running is not a fault: every push puts the live site one
+    commit behind for a minute or two, and a check that calls that a failure goes red
+    on every push (measured 2026-12-13, twice in one hour). In flight is a warn.
+    """
     if not deployed_sha:
         return "fail", "no Pages deployment found"
     if not head_sha:
         return "fail", "cannot read the head of main"
     if deployed_sha != head_sha:
+        if in_flight:
+            return "warn", f"deploy in flight: live is {deployed_sha[:7]}, main is {head_sha[:7]}"
         return "fail", f"live site is {deployed_sha[:7]}, main is {head_sha[:7]}"
     return "ok", f"live site is main ({head_sha[:7]})"
 
@@ -107,6 +115,25 @@ def _get(url, token, method="GET", raw=False):
         return None, None
 
 
+def pages_building(repo, token, head_sha):
+    """Is a Pages run for this commit queued, running, or finished in the last 15 minutes?"""
+    if not head_sha:
+        return False
+    _, runs = _get(f"https://api.github.com/repos/{repo}/actions/workflows/pages.yml/runs?per_page=10", token)
+    for run in (runs or {}).get("workflow_runs", []) or []:
+        if run.get("head_sha") != head_sha:
+            continue
+        if run.get("status") in ("queued", "in_progress", "waiting", "pending"):
+            return True
+        created = run.get("run_started_at") or run.get("created_at") or ""
+        try:
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(created.replace("Z", "+00:00"))).total_seconds()
+        except ValueError:
+            return False
+        return run.get("conclusion") == "success" and age < 900
+    return False
+
+
 def collect(repo, token, site_url, site_dir=SITE):
     findings = []
 
@@ -116,7 +143,7 @@ def collect(repo, token, site_url, site_dir=SITE):
     _, deployments = _get(
         f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1", token)
     deployed_sha = (deployments or [{}])[0].get("sha", "") if isinstance(deployments, list) else ""
-    level, detail = deploy_verdict(deployed_sha, head_sha)
+    level, detail = deploy_verdict(deployed_sha, head_sha, in_flight=pages_building(repo, token, head_sha))
     findings.append({"check": "deployment", "level": level, "detail": detail})
 
     _, artifacts = _get(f"https://api.github.com/repos/{repo}/actions/artifacts?per_page=100", token)

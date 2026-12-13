@@ -32,6 +32,11 @@ class DeployVerdictTests(unittest.TestCase):
         self.assertIn("aaaaaaa", detail)
         self.assertIn("bbbbbbb", detail)
 
+    def test_a_deploy_in_flight_is_a_warn_not_a_failure(self):
+        level, detail = health.deploy_verdict("a" * 40, "b" * 40, in_flight=True)
+        self.assertEqual(level, "warn")
+        self.assertIn("in flight", detail)
+
     def test_no_deployment_fails(self):
         self.assertEqual(health.deploy_verdict("", "b" * 40)[0], "fail")
 
