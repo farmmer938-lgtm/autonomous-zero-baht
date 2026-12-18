@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x8565f383fd79e617223264280ce2c37742ff0f52",
+ "generatedAt": "2026-12-18T21:59:00.327419+00:00",
+ "reads": {
+  "name": "MultiversX",
+  "symbol": "EGLD",
+  "decimals": 18,
+  "totalSupply": 31422754000000000000000000,
+  "totalSupplyTokens": 31422754.0,
+  "owner": "0x115393361d39841d76c3cf659286856a97b9d906",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x8565f383fd79e617223264280ce2c37742ff0f52",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 72203824,
+ "verdict": "owner is a contract (multisig/governance) \u00b7 mint still present",
+ "liquidityUsd": 566211.2713,
+ "poolCreatedAt": "2026-12-18T21:24:06Z",
+ "poolName": "EGLD / WETH 0.3%",
+ "outreach": {
+  "symbol": "EGLD",
+  "name": "MultiversX",
+  "priceUsd": "0.02401",
+  "fdv": 754722,
+  "liquidityUsd": 566041.7,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0xfF364f7083576cb926d830d8A86a263A1F08fa4C",
+  "pairUrl": "https://dexscreener.com/base/0xff364f7083576cb926d830d8a86a263a1f08fa4c"
+ }
+}
