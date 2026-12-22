@@ -21,7 +21,12 @@ TOKEN = os.environ.get("AF_DISPATCH_TOKEN", "")
 PRIVATE = "farmmer938-lgtm/AX_MASTER_BRAIN"
 FLAG = Path(__file__).resolve().parent.parent / "site" / "data" / "brain_stale.json"
 NTFY = os.environ.get("AF_NTFY_TOPIC") or "af-m938-2-alerts-k7d3"
+# The budget belongs to the brain (it publishes sleep_budget_h on every wake, derived from the
+# wake automation's real 4-hour cadence). 0.75h was this switch's own guess and it called every
+# healthy 4-hour cycle dead. A published budget is honoured up to a ceiling: a number larger than
+# any cadence is not a cadence, it is silence, and silence must still alarm.
 BUDGET_H = 0.75
+MAX_BUDGET_H = 6.0
 REALERT_H = 1.0
 
 
@@ -65,13 +70,20 @@ def main() -> int:
     except (KeyError, ValueError, json.JSONDecodeError) as e:
         print(f"brain pulse unreadable: {e}")
         return 1
+    budget = BUDGET_H
+    try:
+        published = float(brain.get("sleep_budget_h") or 0)
+    except (TypeError, ValueError):
+        published = 0.0
+    if 0 < published <= MAX_BUDGET_H:
+        budget = published
     prev = {}
     if FLAG.exists():
         try:
             prev = json.loads(FLAG.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             prev = {}
-    if age_h <= BUDGET_H:
+    if age_h <= budget:
         if prev.get("stale"):
             print(f"brain recovered (pulse {age_h:.2f}h old)")
         else:
@@ -87,7 +99,7 @@ def main() -> int:
         except ValueError:
             should = True
     if should:
-        notify("AF brain is silent", f"last wake {d.get('at')} = {age_h:.1f}h ago (budget {BUDGET_H}h)")
+        notify("AF brain is silent", f"last wake {d.get('at')} = {age_h:.1f}h ago (budget {budget}h)")
     FLAG.write_text(json.dumps({"stale": True, "age_h": round(age_h, 2),
                                 "at": now.isoformat(timespec="seconds"),
                                 "alerted_at": now.isoformat(timespec="seconds") if should else last_alert}) + "\n",
