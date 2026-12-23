@@ -1,6 +1,6 @@
 # AF revenue report
 
-generated 2026-12-22T22:59:53.490116+00:00
+generated 2026-12-23T05:54:10.942158+00:00
 
 | number | value |
 |---|---|
@@ -14,7 +14,7 @@ generated 2026-12-22T22:59:53.490116+00:00
 
 ## Found
 
-115 listings, checked 2026-12-22T22:59:53.434099+00:00 — ignore: 115
+50 listings, checked 2026-12-23T05:54:10.901790+00:00 — ignore: 50
 
 - nothing payable today
 
@@ -28,7 +28,7 @@ generated 2026-12-22T22:59:53.490116+00:00
 
 ## Monitor
 
-- paid host manifest: 324.07h old — **STALE** (https://work-1-rdkjqqdecykzdapu.prod-runtime.all-hands.dev)
+- paid host manifest: 330.98h old — **STALE** (https://work-1-rdkjqqdecykzdapu.prod-runtime.all-hands.dev)
 - public watch healthy: True (fail 0, warn 2)
 - workflow runs seen: 20, failed: 0
 
