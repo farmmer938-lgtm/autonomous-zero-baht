@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x55b1f48bcb905e1dc9df46e0b125fb2aa9c012b8",
+ "generatedAt": "2026-12-24T22:52:57.184881+00:00",
+ "reads": {
+  "name": "Wrapped Pearl",
+  "symbol": "WPRL ",
+  "decimals": 18,
+  "totalSupply": 50000000000000000000000000,
+  "totalSupplyTokens": 50000000.0,
+  "owner": "0xc7b5cfe1e8dbdcf51ee0a2a78352175e46db2303",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x55b1f48bcb905e1dc9df46e0b125fb2aa9c012b8",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 74812006,
+ "verdict": "owner is a contract (multisig/governance) \u00b7 mint still present",
+ "liquidityUsd": 52822274.1908,
+ "poolCreatedAt": "2026-12-24T22:36:19Z",
+ "poolName": "WPRL / WETH 0.3%",
+ "outreach": {
+  "symbol": "WPRL ",
+  "name": "Wrapped Pearl",
+  "priceUsd": "1.42",
+  "fdv": 71018186,
+  "liquidityUsd": 53263656.16,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0x64F73298f6eE9aaBe7508C4A94765a79E912d2AA",
+  "pairUrl": "https://dexscreener.com/base/0x64f73298f6ee9aabe7508c4a94765a79e912d2aa"
+ }
+}
