@@ -1,227 +1,271 @@
 {
  "schema": "af.api.quickcheck.v1",
- "generatedAt": "2026-12-27T22:17:11.233238+00:00",
- "count": 10,
+ "generatedAt": "2026-12-28T06:26:57.081636+00:00",
+ "count": 12,
  "network": "base",
  "free": true,
  "rows": [
   {
    "chain": "base",
-   "address": "0x6811fff13e2dce125749ec1541df84e53535bdb1",
-   "symbol": "DARKELON",
-   "name": "DARK ELON MUSK",
+   "address": "0xcb3b6a919267ae0674a7b2b54cbf4c8884638b1c",
+   "symbol": "GLNT",
+   "name": "Glint Analytics",
    "decimals": 18,
-   "liquidityUsd": 175676.814401253,
-   "poolCreatedAt": "2026-12-27T22:14:45Z",
+   "liquidityUsd": 32933.7192,
+   "poolCreatedAt": "2026-12-28T06:24:07Z",
    "controlPlane": {
     "flags": [
-     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0x6811fff1\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "ownership RENOUNCED (owner is the zero address)",
+     "no mint(address,uint256) selector in the bytecode of 0xcb3b6a91\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
-    "verdict": "no owner() surface found",
-    "owner": null,
+    "verdict": "ownership renounced, not upgradeable",
+    "owner": "0x0000000000000000000000000000000000000000",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x6811fff13e2dce125749ec1541df84e53535bdb1.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xcb3b6a919267ae0674a7b2b54cbf4c8884638b1c.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x7e24f3a0cfa0144ac137cf45dafffbc1f4ca2edf",
-   "symbol": "ANTHROPIC",
-   "name": "ANTHROPIC",
+   "address": "0xcdd9058ec4d4357dd1527817eb5dede470f95eb4",
+   "symbol": "HLS",
+   "name": "Helios",
    "decimals": 18,
-   "liquidityUsd": 12794.4882933156,
-   "poolCreatedAt": "2026-12-27T22:14:22Z",
+   "liquidityUsd": 32933.5074,
+   "poolCreatedAt": "2026-12-28T06:23:33Z",
    "controlPlane": {
     "flags": [
-     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0x7e24f3a0\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "ownership RENOUNCED (owner is the zero address)",
+     "no mint(address,uint256) selector in the bytecode of 0xcdd9058e\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
-    "verdict": "no owner() surface found",
-    "owner": null,
+    "verdict": "ownership renounced, not upgradeable",
+    "owner": "0x0000000000000000000000000000000000000000",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x7e24f3a0cfa0144ac137cf45dafffbc1f4ca2edf.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xcdd9058ec4d4357dd1527817eb5dede470f95eb4.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x499ca7f1d1c0bc44a78c6852710ec8c3d9e7c4a2",
-   "symbol": "RUSHPAD",
-   "name": "Rushpad",
+   "address": "0x3ab9747b74c6e014b8181e28d54d2df12b6e4df4",
+   "symbol": "CLAVICUL",
+   "name": "Looksmaxing King",
    "decimals": 18,
-   "liquidityUsd": 44670.1404,
-   "poolCreatedAt": "2026-12-27T22:11:40Z",
+   "liquidityUsd": 2570567.4771,
+   "poolCreatedAt": "2026-12-28T06:22:33Z",
    "controlPlane": {
     "flags": [
-     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0x499ca7f1\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+     "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
     ],
-    "verdict": "no owner() surface found",
-    "owner": null,
+    "verdict": "owner is a contract (multisig/governance) \u00b7 mint still present",
+    "owner": "0x115393361d39841d76c3cf659286856a97b9d906",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x499ca7f1d1c0bc44a78c6852710ec8c3d9e7c4a2.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x3ab9747b74c6e014b8181e28d54d2df12b6e4df4.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x1756936c508571310e724d924c054ecebb041644",
-   "symbol": "RUSHPAD",
-   "name": "Rushpad",
+   "address": "0x557911426951b3e8061e36ddff7a70ae91b87e31",
+   "symbol": "FOGO",
+   "name": "Fogo",
    "decimals": 18,
-   "liquidityUsd": 61001.0149388693,
-   "poolCreatedAt": "2026-12-27T22:07:45Z",
+   "liquidityUsd": 32933.2957,
+   "poolCreatedAt": "2026-12-28T06:21:39Z",
    "controlPlane": {
     "flags": [
-     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0x1756936c\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "ownership RENOUNCED (owner is the zero address)",
+     "no mint(address,uint256) selector in the bytecode of 0x55791142\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
-    "verdict": "no owner() surface found",
-    "owner": null,
+    "verdict": "ownership renounced, not upgradeable",
+    "owner": "0x0000000000000000000000000000000000000000",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1756936c508571310e724d924c054ecebb041644.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x557911426951b3e8061e36ddff7a70ae91b87e31.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0xcfd7f03d4cb64b6b018ecb95133a9c8fa199ce1c",
-   "symbol": "USOV",
-   "name": "USOV\ud83d\udd25",
+   "address": "0x3d2904c659060ec012909a6e049c6fcbd5fd3b93",
+   "symbol": "AKEY",
+   "name": "AnuuTech",
    "decimals": 18,
-   "liquidityUsd": 48475.5991,
-   "poolCreatedAt": "2026-12-27T22:07:36Z",
+   "liquidityUsd": 32928.4253,
+   "poolCreatedAt": "2026-12-28T06:19:51Z",
    "controlPlane": {
     "flags": [
-     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0xcfd7f03d\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "ownership RENOUNCED (owner is the zero address)",
+     "no mint(address,uint256) selector in the bytecode of 0x3d2904c6\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
-    "verdict": "no owner() surface found",
-    "owner": null,
+    "verdict": "ownership renounced, not upgradeable",
+    "owner": "0x0000000000000000000000000000000000000000",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xcfd7f03d4cb64b6b018ecb95133a9c8fa199ce1c.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x3d2904c659060ec012909a6e049c6fcbd5fd3b93.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0xf154cfad85bf371e09f354575711806ac5817b89",
-   "symbol": "1KTO100M",
-   "name": "from1kto100Mcoin",
+   "address": "0xbd87943178f09259313e7963a705f5d54d3baecf",
+   "symbol": "ERC20",
+   "name": "USDT ERC20",
    "decimals": 18,
-   "liquidityUsd": 10401.4387,
-   "poolCreatedAt": "2026-12-27T22:04:41Z",
+   "liquidityUsd": 151517310.0403,
+   "poolCreatedAt": "2026-12-28T06:19:13Z",
    "controlPlane": {
     "flags": [
      "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0xf154cfad\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "no mint(address,uint256) selector in the bytecode of 0xbd879431\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "no owner() surface found",
     "owner": null,
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xf154cfad85bf371e09f354575711806ac5817b89.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xbd87943178f09259313e7963a705f5d54d3baecf.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x9bbb658694df82fe2b042f10bfbd39901a9b4193",
-   "symbol": "LZRD",
-   "name": "OuterLIZARD",
+   "address": "0xbec2462a90e3707904663cf65020bb5a14b3a04e",
+   "symbol": "COLD",
+   "name": "Coldware",
    "decimals": 18,
-   "liquidityUsd": 12691.76,
-   "poolCreatedAt": "2026-12-27T21:54:47Z",
+   "liquidityUsd": 32933.5074,
+   "poolCreatedAt": "2026-12-28T06:18:35Z",
    "controlPlane": {
     "flags": [
-     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0x9bbb6586\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "ownership RENOUNCED (owner is the zero address)",
+     "no mint(address,uint256) selector in the bytecode of 0xbec2462a\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
-    "verdict": "no owner() surface found",
-    "owner": null,
+    "verdict": "ownership renounced, not upgradeable",
+    "owner": "0x0000000000000000000000000000000000000000",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x9bbb658694df82fe2b042f10bfbd39901a9b4193.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xbec2462a90e3707904663cf65020bb5a14b3a04e.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0xd2b094d1c6ce31a0ca2b3749eb9af5ce2d0fa0ee",
-   "symbol": "United Oil Fund (UOF)",
-   "name": "UOF",
+   "address": "0xe2552e12fa2f3d3dd960097780619819641fe494",
+   "symbol": "BIGTR",
+   "name": "BigTR Coin",
    "decimals": 18,
-   "liquidityUsd": 69827.2015,
-   "poolCreatedAt": "2026-12-27T21:54:05Z",
+   "liquidityUsd": 32933.5074,
+   "poolCreatedAt": "2026-12-28T06:17:52Z",
    "controlPlane": {
     "flags": [
-     "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0xd2b094d1\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "ownership RENOUNCED (owner is the zero address)",
+     "no mint(address,uint256) selector in the bytecode of 0xe2552e12\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
-    "verdict": "no owner() surface found",
-    "owner": null,
+    "verdict": "ownership renounced, not upgradeable",
+    "owner": "0x0000000000000000000000000000000000000000",
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xd2b094d1c6ce31a0ca2b3749eb9af5ce2d0fa0ee.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xe2552e12fa2f3d3dd960097780619819641fe494.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0xf549b111bd01b956a43a17dcc48848d3d43149b0",
-   "symbol": "LIBRE",
-   "name": "VIVA CUBA LIBRE",
+   "address": "0x1ddaf8b01603df260472cc186fc1a4adfeaa7f40",
+   "symbol": "ANTS",
+   "name": "Anthro Ants",
    "decimals": 18,
-   "liquidityUsd": 128151.878,
-   "poolCreatedAt": "2026-12-27T21:52:28Z",
+   "liquidityUsd": 149473.0197,
+   "poolCreatedAt": "2026-12-28T06:17:42Z",
    "controlPlane": {
     "flags": [
      "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0xf549b111\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "no mint(address,uint256) selector in the bytecode of 0x1ddaf8b0\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "no owner() surface found",
     "owner": null,
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xf549b111bd01b956a43a17dcc48848d3d43149b0.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x1ddaf8b01603df260472cc186fc1a4adfeaa7f40.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   },
   {
    "chain": "base",
-   "address": "0x5be3d43bae2cd82a9498d1caeb40c3335e4066c0",
-   "symbol": "United Oil Fund (UOF)",
-   "name": "UOF",
+   "address": "0x82ec1839ac5767c7a4cdb8c67b24f9f903f7d33a",
+   "symbol": "TWH",
+   "name": "TRUMP WIF HAT",
    "decimals": 18,
-   "liquidityUsd": 98812.4907,
-   "poolCreatedAt": "2026-12-27T21:46:08Z",
+   "liquidityUsd": 199927.3897,
+   "poolCreatedAt": "2026-12-28T06:16:25Z",
    "controlPlane": {
     "flags": [
      "no owner() function \u2014 ownership is either renounced at the code level or the contract is not Ownable",
-     "no mint(address,uint256) selector in the bytecode of 0x5be3d43b\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+     "no mint(address,uint256) selector in the bytecode of 0x82ec1839\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
     ],
     "verdict": "no owner() surface found",
     "owner": null,
     "ownerIsContract": null,
     "upgradeable": null
    },
-   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x5be3d43bae2cd82a9498d1caeb40c3335e4066c0.json",
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x82ec1839ac5767c7a4cdb8c67b24f9f903f7d33a.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0xbb4fa569237e4959c47d8040c85a6c8effc78a6f",
+   "symbol": "2027",
+   "name": "taraf\u0131ndan",
+   "decimals": 18,
+   "liquidityUsd": 594633.0408,
+   "poolCreatedAt": "2026-12-28T06:15:07Z",
+   "controlPlane": {
+    "flags": [
+     "owner is a CONTRACT (likely a multisig or governance) \u2014 not a single EOA",
+     "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+    ],
+    "verdict": "owner is a contract (multisig/governance) \u00b7 mint still present",
+    "owner": "0x115393361d39841d76c3cf659286856a97b9d906",
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0xbb4fa569237e4959c47d8040c85a6c8effc78a6f.json",
+   "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
+   "notA": "not a safety guarantee, not a buy or sell call"
+  },
+  {
+   "chain": "base",
+   "address": "0x519b4cfbf01694ab1328b13f5bc239acb7864a6e",
+   "symbol": "KAI",
+   "name": "KAIRIUM",
+   "decimals": 18,
+   "liquidityUsd": 32944.307,
+   "poolCreatedAt": "2026-12-28T06:13:58Z",
+   "controlPlane": {
+    "flags": [
+     "ownership RENOUNCED (owner is the zero address)",
+     "no mint(address,uint256) selector in the bytecode of 0x519b4cfb\u2026 \u2014 supply cannot be inflated through the standard mint entry point"
+    ],
+    "verdict": "ownership renounced, not upgradeable",
+    "owner": "0x0000000000000000000000000000000000000000",
+    "ownerIsContract": null,
+    "upgradeable": null
+   },
+   "reportUrl": "https://farmmer938-lgtm.github.io/autonomous-zero-baht/reviews/base-0x519b4cfbf01694ab1328b13f5bc239acb7864a6e.json",
    "method": "eth_call at one finalized Base block; no heuristics, no price opinion",
    "notA": "not a safety guarantee, not a buy or sell call"
   }
