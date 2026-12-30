@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x5a18b2b59de75f330a57eb8698ea56d56261b7d8",
+ "generatedAt": "2026-12-30T19:30:50.873035+00:00",
+ "reads": {
+  "name": "Derive",
+  "symbol": "DRV",
+  "decimals": 18,
+  "totalSupply": 198162396000000000000000000,
+  "totalSupplyTokens": 198162396.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x5a18b2b59de75f330a57eb8698ea56d56261b7d8",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 77343377,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 30046945.3462,
+ "poolCreatedAt": "2026-12-30T19:15:08Z",
+ "poolName": "DRV / WETH 0.3%",
+ "outreach": {
+  "symbol": "DRV",
+  "name": "Derive",
+  "priceUsd": "0.3032",
+  "fdv": 60083469,
+  "liquidityUsd": 30041734.25,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0x493595E2715b76ce19aA01f235165B933c378153",
+  "pairUrl": "https://dexscreener.com/base/0x493595e2715b76ce19aa01f235165b933c378153"
+ }
+}
