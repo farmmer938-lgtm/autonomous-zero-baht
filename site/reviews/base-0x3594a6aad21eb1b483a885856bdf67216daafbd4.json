@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x3594a6aad21eb1b483a885856bdf67216daafbd4",
+ "generatedAt": "2026-12-31T06:17:51.946939+00:00",
+ "reads": {
+  "name": "Chump Coin",
+  "symbol": "CHUMP",
+  "decimals": 18,
+  "totalSupply": 1000000000000000000000000000,
+  "totalSupplyTokens": 1000000000.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x3594a6aad21eb1b483a885856bdf67216daafbd4",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 77537482,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 598800.0097,
+ "poolCreatedAt": "2026-12-31T04:54:31Z",
+ "poolName": "CHUMP / WETH 0.3%",
+ "outreach": {
+  "symbol": "CHUMP",
+  "name": "Chump Coin",
+  "priceUsd": "0.001195",
+  "fdv": 1195334,
+  "liquidityUsd": 597667.04,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0x7AfAA1361FB945D6766959DdEaC26212DF0A3822",
+  "pairUrl": "https://dexscreener.com/base/0x7afaa1361fb945d6766959ddeac26212df0a3822"
+ }
+}
