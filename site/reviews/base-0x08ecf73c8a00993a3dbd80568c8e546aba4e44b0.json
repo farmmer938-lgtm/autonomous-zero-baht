@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x08ecf73c8a00993a3dbd80568c8e546aba4e44b0",
+ "generatedAt": "2026-12-31T23:36:39.100573+00:00",
+ "reads": {
+  "name": "Theta Fuel",
+  "symbol": "TFUEL",
+  "decimals": 18,
+  "totalSupply": 7128587208000000000000000000,
+  "totalSupplyTokens": 7128587208.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x08ecf73c8a00993a3dbd80568c8e546aba4e44b0",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 77849118,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 43897769.302,
+ "poolCreatedAt": "2026-12-31T23:21:12Z",
+ "poolName": "TFUEL / WETH 0.3%",
+ "outreach": {
+  "symbol": "TFUEL",
+  "name": "Theta Fuel",
+  "priceUsd": "0.01232",
+  "fdv": 87850036,
+  "liquidityUsd": 43925018.19,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0x37D83DCED1e34e507E6EF9333e33AaA2D337b0a3",
+  "pairUrl": "https://dexscreener.com/base/0x37d83dced1e34e507e6ef9333e33aaa2d337b0a3"
+ }
+}

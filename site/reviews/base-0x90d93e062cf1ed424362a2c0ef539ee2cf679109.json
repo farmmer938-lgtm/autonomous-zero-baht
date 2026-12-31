@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x90d93e062cf1ed424362a2c0ef539ee2cf679109",
+ "generatedAt": "2026-12-31T23:36:54.048336+00:00",
+ "reads": {
+  "name": "Cypher",
+  "symbol": "CYPR",
+  "decimals": 18,
+  "totalSupply": 1000000000000000000000000000,
+  "totalSupplyTokens": 1000000000.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x90d93e062cf1ed424362a2c0ef539ee2cf679109",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 77849193,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 20321729.7024,
+ "poolCreatedAt": "2026-12-31T23:02:42Z",
+ "poolName": "CYPR / WETH 0.3%",
+ "outreach": {
+  "symbol": "CYPR",
+  "name": "Cypher",
+  "priceUsd": "0.04083",
+  "fdv": 40838155,
+  "liquidityUsd": 20419077.47,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0xD0aaFb9471ceDfB6418444C13E694329D3D999D6",
+  "pairUrl": "https://dexscreener.com/base/0xd0aafb9471cedfb6418444c13e694329d3d999d6"
+ }
+}
