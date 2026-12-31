@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x19fdb8229a22b9eac70a84ea80dd94fc7df70a56",
+ "generatedAt": "2026-12-31T23:36:51.030816+00:00",
+ "reads": {
+  "name": "ZIGChain",
+  "symbol": "ZIG",
+  "decimals": 18,
+  "totalSupply": 1953940795000000000000000000,
+  "totalSupplyTokens": 1953940795.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x19fdb8229a22b9eac70a84ea80dd94fc7df70a56",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 77849178,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 33166754.1489,
+ "poolCreatedAt": "2026-12-31T23:07:33Z",
+ "poolName": "ZIG / WETH 0.3%",
+ "outreach": {
+  "symbol": "ZIG",
+  "name": "ZIGChain",
+  "priceUsd": "0.03408",
+  "fdv": 66608844,
+  "liquidityUsd": 33304422.18,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0x92A0cdE63B33834189686FCEe94ABB2D0C1B25aa",
+  "pairUrl": "https://dexscreener.com/base/0x92a0cde63b33834189686fcee94abb2d0c1b25aa"
+ }
+}
