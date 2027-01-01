@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x9e93804664714159b84489673af9c53116f26a2a",
+ "generatedAt": "2027-01-01T19:52:02.558084+00:00",
+ "reads": {
+  "name": "Adventure Gold",
+  "symbol": "AGLD",
+  "decimals": 18,
+  "totalSupply": 92830001000000000000000000,
+  "totalSupplyTokens": 92830001.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x9e93804664714159b84489673af9c53116f26a2a",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 78213735,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 19563571.4241,
+ "poolCreatedAt": "2027-01-01T19:32:50Z",
+ "poolName": "AGLD / WETH 0.3%",
+ "outreach": {
+  "symbol": "AGLD",
+  "name": "Adventure Gold",
+  "priceUsd": "0.4209",
+  "fdv": 39081286,
+  "liquidityUsd": 19540643.21,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0xc31531656e86866348553b7Ae6819FFD124A4Aa8",
+  "pairUrl": "https://dexscreener.com/base/0xc31531656e86866348553b7ae6819ffd124a4aa8"
+ }
+}
