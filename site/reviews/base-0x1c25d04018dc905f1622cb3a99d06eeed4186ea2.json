@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x1c25d04018dc905f1622cb3a99d06eeed4186ea2",
+ "generatedAt": "2027-01-01T19:51:36.424670+00:00",
+ "reads": {
+  "name": "Efinity Token",
+  "symbol": "EFI",
+  "decimals": 18,
+  "totalSupply": 2000000000000000000000000000,
+  "totalSupplyTokens": 2000000000.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x1c25d04018dc905f1622cb3a99d06eeed4186ea2",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 78213605,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 54157930.2246,
+ "poolCreatedAt": "2027-01-01T19:49:37Z",
+ "poolName": "EFI / WETH 0.3%",
+ "outreach": {
+  "symbol": "EFI",
+  "name": "Efinity Token",
+  "priceUsd": "0.05412",
+  "fdv": 108258769,
+  "liquidityUsd": 54129384.56,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0x87e1c6b586FDA769d938cb14AFE54656C8a7A3d8",
+  "pairUrl": "https://dexscreener.com/base/0x87e1c6b586fda769d938cb14afe54656c8a7a3d8"
+ }
+}
