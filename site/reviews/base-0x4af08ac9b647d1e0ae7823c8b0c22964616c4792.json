@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0x4af08ac9b647d1e0ae7823c8b0c22964616c4792",
+ "generatedAt": "2027-01-02T06:08:40.723219+00:00",
+ "reads": {
+  "name": "Deaf Gold",
+  "symbol": "DGLD",
+  "decimals": 18,
+  "totalSupply": 1000000000000000000000000000,
+  "totalSupplyTokens": 1000000000.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0x4af08ac9b647d1e0ae7823c8b0c22964616c4792",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 78398726,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 2684665.1162,
+ "poolCreatedAt": "2027-01-02T05:51:12Z",
+ "poolName": "DGLD / WETH 0.3%",
+ "outreach": {
+  "symbol": "DGLD",
+  "name": "Deaf Gold",
+  "priceUsd": "0.005349",
+  "fdv": 5349484,
+  "liquidityUsd": 2674741.89,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0x2279235121148fC897A674e5D22357565159B351",
+  "pairUrl": "https://dexscreener.com/base/0x2279235121148fc897a674e5d22357565159b351"
+ }
+}
