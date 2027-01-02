@@ -1,0 +1,44 @@
+{
+ "chain": "base",
+ "chainId": 8453,
+ "address": "0xa28d8ea7bfd12350410148eef8ea1f465fb5d7ce",
+ "generatedAt": "2027-01-02T06:08:33.219781+00:00",
+ "reads": {
+  "name": "RareAlley Token",
+  "symbol": "RALLY",
+  "decimals": 18,
+  "totalSupply": 250000000000000000000000000,
+  "totalSupplyTokens": 250000000.0,
+  "owner": "0x1eca7f11179cd8585620aaf705de7eb5cf1c1779",
+  "bytecodeSelectors": {
+   "mint": true
+  },
+  "bytecodeScannedAddress": "0xa28d8ea7bfd12350410148eef8ea1f465fb5d7ce",
+  "notChecked": [
+   "transfer tax / honeypot: needs a live buy+sell simulation, not a static read",
+   "liquidity lock: needs the LP token holder list, which this reader does not fetch"
+  ]
+ },
+ "flags": [
+  "owner is a single EOA \u2014 one key controls this token",
+  "mint(address,uint256) IS present in the bytecode \u2014 supply can still be increased by whoever holds mint rights (not necessarily the owner; access control is a separate question)"
+ ],
+ "errors": [],
+ "blockNumber": 78398689,
+ "verdict": "single-key owner \u00b7 mint still present",
+ "liquidityUsd": 74516913.69,
+ "poolCreatedAt": "2027-01-02T05:59:32Z",
+ "poolName": "RALLY / WETH 0.3%",
+ "outreach": {
+  "symbol": "RALLY",
+  "name": "RareAlley Token",
+  "priceUsd": "0.5958",
+  "fdv": 148967411,
+  "liquidityUsd": 74483705.47,
+  "socials": [],
+  "websites": [],
+  "dexId": "uniswap",
+  "pairAddress": "0xF1a55387f3C0de71c4B4266808eF2B4e56e63ED2",
+  "pairUrl": "https://dexscreener.com/base/0xf1a55387f3c0de71c4b4266808ef2b4e56e63ed2"
+ }
+}
